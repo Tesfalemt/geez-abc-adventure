@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ge'ez ABC Adventure 🌟</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:      #FFF8F0;
+      --gold:    #F5A623;
+      --orange:  #D9561D;
+      --green:   #217A4B;
+      --blue:    #1E6FA8;
+      --purple:  #7C3FA8;
+      --red:     #C0392B;
+      --dark:    #2C1810;
+      --card-sh: rgba(44,24,16,0.13);
+    }
+
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+    body {
+      font-family:'Nunito',sans-serif;
+      background: var(--bg);
+      min-height:100vh;
+      overflow-x:hidden;
+    }
+
+    /* ─── Warm texture background ─── */
+    body::before {
+      content:'';
+      position:fixed; inset:0;
+      background:
+        radial-gradient(ellipse 60% 50% at 15% 10%, rgba(245,166,35,.12) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 40% at 85% 90%, rgba(217,86,29,.10) 0%, transparent 70%);
+      pointer-events:none;
+      z-index:0;
+    }
+
+    /* Subtle dot grid */
+    body::after {
+      content:'';
+      position:fixed; inset:0;
+      background-image: radial-gradient(circle, rgba(44,24,16,.06) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events:none;
+      z-index:0;
+    }
+
+    /* ─── Screen system ─── */
+    .screen {
+      display:none;
+      flex-direction:column;
+      align-items:center;
+      min-height:100vh;
+      padding:20px 18px 40px;
+      max-width:580px;
+      margin:0 auto;
+      position:relative;
+      z-index:1;
+    }
+    .screen.active { display:flex; }
+
+    /* ─── Shared buttons ─── */
+    .btn {
+      padding:15px 28px;
+      border:none;
+      border-radius:18px;
+      font-family:'Fredoka One',sans-serif;
+      font-size:1.3rem;
+      cursor:pointer;
+      transition:transform .12s, box-shadow .12s;
+      letter-spacing:.4px;
+      width:100%;
+    }
+    .btn:active { transform:translateY(3px) !important; }
+
+    .btn-learn  { background:var(--green);  color:#fff; box-shadow:0 6px 0 #15522F, 0 10px 24px rgba(33,122,75,.25); }
+    .btn-learn:hover  { transform:translateY(-3px); box-shadow:0 9px 0 #15522F, 0 14px 28px rgba(33,122,75,.3); }
+
+    .btn-quiz   { background:var(--orange); color:#fff; box-shadow:0 6px 0 #9A3A0D, 0 10px 24px rgba(217,86,29,.25); }
+    .btn-quiz:hover   { transform:translateY(-3px); box-shadow:0 9px 0 #9A3A0D, 0 14px 28px rgba(217,86,29,.3); }
+
+    .btn-gold   { background:var(--gold);   color:var(--dark); box-shadow:0 6px 0 #B87A10, 0 10px 24px rgba(245,166,35,.3); }
+    .btn-gold:hover   { transform:translateY(-3px); }
+
+    .btn-back {
+      background:#fff; color:var(--dark);
+      box-shadow:0 4px 0 #DDD, 0 6px 14px rgba(0,0,0,.1);
+      font-size:.95rem; padding:11px 22px; width:auto;
+    }
+    .btn-back:hover { transform:translateY(-2px); }
+
+    /* ══════════════════════════════
+       HOME SCREEN
+    ══════════════════════════════ */
+    .home-globe { font-size:4rem; margin-top:36px; animation:spin-slow 8s linear infinite; display:inline-block; }
+    @keyframes spin-slow { from{transform:rotateY(0deg)} to{transform:rotateY(360deg)} }
+
+    .home-title {
+      font-family:'Fredoka One',sans-serif;
+      font-size:3rem;
+      color:var(--dark);
+      text-align:center;
+      margin-top:10px;
+      line-height:1.15;
+    }
+    .home-title em { color:var(--orange); font-style:normal; }
+
+    .home-sub {
+      color:#A07050; font-size:.95rem; text-align:center;
+      margin:8px 0 20px; font-weight:700;
+    }
+
+    .float-letters {
+      display:flex; gap:16px; flex-wrap:wrap;
+      justify-content:center; margin:4px 0 28px;
+    }
+    .float-letters span {
+      font-size:3.2rem; display:inline-block;
+      color:var(--dark);
+      text-shadow: 3px 4px 0 var(--gold);
+      animation: bobble 3s ease-in-out infinite;
+    }
+    .float-letters span:nth-child(2) { animation-delay:.4s; }
+    .float-letters span:nth-child(3) { animation-delay:.9s; }
+    .float-letters span:nth-child(4) { animation-delay:1.3s; }
+    .float-letters span:nth-child(5) { animation-delay:1.8s; }
+    .float-letters span:nth-child(6) { animation-delay:2.2s; }
+    @keyframes bobble {
+      0%,100% { transform:translateY(0) rotate(-4deg) scale(1); }
+      50%      { transform:translateY(-14px) rotate(4deg) scale(1.08); }
+    }
+
+    .home-btns { display:flex; flex-direction:column; gap:14px; width:100%; max-width:310px; }
+
+    .home-tip { color:#C8A080; font-size:.78rem; text-align:center; margin-top:22px; font-weight:700; }
+
+    /* progress badge */
+    .progress-badge {
+      background:#FFF0DC; border:2.5px solid var(--gold);
+      border-radius:16px; padding:10px 18px;
+      font-weight:800; color:var(--dark); font-size:.9rem;
+      margin-bottom:10px; text-align:center;
+    }
+    .progress-badge span { color:var(--orange); font-family:'Fredoka One',sans-serif; font-size:1.1rem; }
+
+    /* ══════════════════════════════
+       LEARN SCREEN
+    ══════════════════════════════ */
+    .top-bar {
+      display:flex; justify-content:space-between;
+      align-items:center; width:100%; margin-bottom:6px;
+    }
+    .screen-title {
+      font-family:'Fredoka One',sans-serif;
+      font-size:1.8rem; color:var(--dark);
+    }
+
+    .family-tabs {
+      display:flex; flex-wrap:wrap; gap:7px;
+      justify-content:center; margin:8px 0 16px; width:100%;
+    }
+    .tab {
+      padding:7px 13px;
+      border:2.5px solid rgba(44,24,16,.15);
+      border-radius:13px; background:#fff;
+      font-family:'Fredoka One',sans-serif; font-size:.95rem;
+      cursor:pointer; transition:all .15s; color:var(--dark);
+      box-shadow:0 2px 6px rgba(0,0,0,.07);
+    }
+    .tab.active {
+      background:var(--dark); color:#fff;
+      border-color:var(--dark);
+      transform:scale(1.07);
+    }
+    .tab:hover:not(.active) { border-color:var(--gold); }
+
+    /* Vowel header row */
+    .vowel-header {
+      display:grid; grid-template-columns:repeat(7,1fr);
+      gap:8px; width:100%; margin-bottom:6px;
+    }
+    .vowel-header span {
+      text-align:center; font-weight:900;
+      font-size:.75rem; color:#B08060;
+      text-transform:uppercase; letter-spacing:.5px;
+    }
+
+    .cards-grid {
+      display:grid; grid-template-columns:repeat(7,1fr);
+      gap:8px; width:100%;
+    }
+
+    /* Flip card */
+    .flip-card { aspect-ratio:1; cursor:pointer; perspective:700px; }
+    .flip-inner {
+      width:100%; height:100%; position:relative;
+      transform-style:preserve-3d;
+      transition:transform .45s cubic-bezier(.4,0,.2,1);
+      border-radius:15px;
+    }
+    .flip-card.flipped .flip-inner { transform:rotateY(180deg); }
+    .flip-front, .flip-back {
+      position:absolute; inset:0;
+      border-radius:15px;
+      backface-visibility:hidden;
+      display:flex; align-items:center;
+      justify-content:center;
+      flex-direction:column;
+      border:2.5px solid rgba(0,0,0,.08);
+    }
+    .flip-front {
+      font-size:2.1rem; color:var(--dark);
+      box-shadow:0 4px 14px var(--card-sh);
+      gap:3px;
+    }
+    .flip-back {
+      font-family:'Fredoka One',sans-serif;
+      font-size:1.5rem; color:#fff;
+      transform:rotateY(180deg);
+      box-shadow:0 4px 14px var(--card-sh);
+    }
+    .card-vowel-hint {
+      font-size:.6rem; font-weight:900;
+      color:rgba(44,24,16,.4); font-family:'Nunito',sans-serif;
+      text-transform:uppercase; letter-spacing:.5px;
+    }
+
+    /* card color palette per family — 33 families */
+    .fc-0  { background:#FFF3E0; } .fb-0  { background:#E65100; }
+    .fc-1  { background:#E8F5E9; } .fb-1  { background:#1B5E20; }
+    .fc-2  { background:#E3F2FD; } .fb-2  { background:#0D47A1; }
+    .fc-3  { background:#FCE4EC; } .fb-3  { background:#880E4F; }
+    .fc-4  { background:#F3E5F5; } .fb-4  { background:#4A148C; }
+    .fc-5  { background:#FFFDE7; } .fb-5  { background:#F57F17; }
+    .fc-6  { background:#E0F7FA; } .fb-6  { background:#006064; }
+    .fc-7  { background:#FBE9E7; } .fb-7  { background:#BF360C; }
+    .fc-8  { background:#E8EAF6; } .fb-8  { background:#1A237E; }
+    .fc-9  { background:#F9FBE7; } .fb-9  { background:#33691E; }
+    .fc-10 { background:#FFF8E1; } .fb-10 { background:#FF6F00; }
+    .fc-11 { background:#E0F2F1; } .fb-11 { background:#004D40; }
+    .fc-12 { background:#F8BBD0; } .fb-12 { background:#880E4F; }
+    .fc-13 { background:#DCEDC8; } .fb-13 { background:#558B2F; }
+    .fc-14 { background:#B3E5FC; } .fb-14 { background:#01579B; }
+    .fc-15 { background:#FFE0B2; } .fb-15 { background:#BF360C; }
+    .fc-16 { background:#D7CCC8; } .fb-16 { background:#3E2723; }
+    .fc-17 { background:#CFD8DC; } .fb-17 { background:#263238; }
+    .fc-18 { background:#F0F4C3; } .fb-18 { background:#827717; }
+    .fc-19 { background:#E8F5E9; } .fb-19 { background:#2E7D32; }
+    .fc-20 { background:#FFF9C4; } .fb-20 { background:#F9A825; }
+    .fc-21 { background:#E1F5FE; } .fb-21 { background:#0277BD; }
+    .fc-22 { background:#FCE4EC; } .fb-22 { background:#C62828; }
+    .fc-23 { background:#EDE7F6; } .fb-23 { background:#4527A0; }
+    .fc-24 { background:#E8F5E9; } .fb-24 { background:#1B5E20; }
+    .fc-25 { background:#FFF3E0; } .fb-25 { background:#E65100; }
+    .fc-26 { background:#E3F2FD; } .fb-26 { background:#006064; }
+    .fc-27 { background:#FFF0F0; } .fb-27 { background:#7B1FA2; }
+    .fc-28 { background:#E8F8F0; } .fb-28 { background:#1B5E20; }
+    .fc-29 { background:#FFF8DC; } .fb-29 { background:#6D4C00; }
+    .fc-30 { background:#E8F0FF; } .fb-30 { background:#1A237E; }
+    .fc-31 { background:#FFF0E8; } .fb-31 { background:#4E342E; }
+    .fc-32 { background:#F0FFE8; } .fb-32 { background:#1B5E20; }
+
+    .learn-tip {
+      color:#B09070; font-size:.82rem; font-weight:700;
+      margin-bottom:10px; text-align:center;
+    }
+
+    /* ══════════════════════════════
+       QUIZ SCREEN
+    ══════════════════════════════ */
+    .quiz-topbar {
+      display:flex; justify-content:space-between;
+      align-items:center; width:100%; margin-bottom:8px;
+    }
+    .score-pill {
+      background:#fff; border:2.5px solid var(--gold);
+      border-radius:30px; padding:7px 18px;
+      font-family:'Fredoka One',sans-serif;
+      font-size:1.2rem; color:var(--dark);
+      display:flex; align-items:center; gap:6px;
+      box-shadow:0 3px 10px rgba(245,166,35,.2);
+    }
+    .q-label {
+      font-size:.8rem; font-weight:900; color:#B09070;
+      text-transform:uppercase; letter-spacing:.8px;
+    }
+
+    .progress-wrap {
+      width:100%; background:rgba(44,24,16,.09);
+      border-radius:20px; height:11px; overflow:hidden; margin-bottom:16px;
+    }
+    .progress-fill {
+      height:100%;
+      background:linear-gradient(90deg, var(--gold), var(--orange));
+      border-radius:20px; transition:width .5s ease;
+    }
+
+    .question-card {
+      background:#fff; border-radius:26px;
+      padding:38px 24px 32px;
+      text-align:center;
+      box-shadow:0 8px 0 rgba(44,24,16,.1), 0 14px 32px var(--card-sh);
+      width:100%; margin-bottom:22px;
+      position:relative; overflow:hidden;
+    }
+    .question-card::before {
+      content:'';
+      position:absolute; top:-35px; right:-35px;
+      width:110px; height:110px; border-radius:50%;
+      background:rgba(245,166,35,.08);
+    }
+    .question-card::after {
+      content:'';
+      position:absolute; bottom:-25px; left:-25px;
+      width:80px; height:80px; border-radius:50%;
+      background:rgba(217,86,29,.06);
+    }
+    .q-prompt {
+      font-size:.8rem; font-weight:900; color:#C0A080;
+      text-transform:uppercase; letter-spacing:1px; margin-bottom:12px;
+    }
+    .big-letter {
+      font-size:6.5rem; line-height:1.1;
+      color:var(--dark); display:inline-block;
+      animation:pop-in .35s cubic-bezier(.175,.885,.32,1.275);
+    }
+    @keyframes pop-in {
+      from { transform:scale(.4) rotate(-8deg); opacity:0; }
+      to   { transform:scale(1) rotate(0deg);   opacity:1; }
+    }
+
+    .answer-grid {
+      display:grid; grid-template-columns:1fr 1fr;
+      gap:11px; width:100%;
+    }
+    .ans-btn {
+      padding:20px 10px;
+      background:#fff;
+      border:3px solid rgba(44,24,16,.1);
+      border-radius:16px;
+      font-family:'Fredoka One',sans-serif;
+      font-size:1.65rem; color:var(--dark);
+      cursor:pointer;
+      transition:transform .12s, box-shadow .12s, border-color .12s;
+      box-shadow:0 4px 0 rgba(44,24,16,.1);
+    }
+    .ans-btn:hover:not(:disabled) {
+      transform:translateY(-4px);
+      box-shadow:0 8px 0 rgba(44,24,16,.1);
+      border-color:var(--gold);
+      background:#FFFDF7;
+    }
+    .ans-btn.correct {
+      background:var(--green); color:#fff;
+      border-color:var(--green);
+      box-shadow:0 4px 0 #0F3D23;
+      transform:scale(1.06);
+    }
+    .ans-btn.wrong {
+      background:var(--red); color:#fff;
+      border-color:var(--red);
+      box-shadow:0 4px 0 #7B241C;
+      animation:shake .4s;
+    }
+    .ans-btn:disabled { cursor:not-allowed; }
+
+    @keyframes shake {
+      0%,100% { transform:translateX(0); }
+      20% { transform:translateX(-9px); }
+      40% { transform:translateX(9px); }
+      60% { transform:translateX(-6px); }
+      80% { transform:translateX(6px); }
+    }
+
+    .feedback {
+      font-family:'Fredoka One',sans-serif;
+      font-size:1.3rem; text-align:center;
+      min-height:38px; margin-top:14px;
+      transition:all .25s;
+    }
+
+    /* ══════════════════════════════
+       RESULTS SCREEN
+    ══════════════════════════════ */
+    .results-wrap { text-align:center; margin-top:30px; width:100%; }
+    .results-trophy { font-size:5rem; margin-bottom:10px; display:block;
+      animation:bounce-in .5s cubic-bezier(.175,.885,.32,1.275); }
+    @keyframes bounce-in {
+      from { transform:scale(0) rotate(-15deg); opacity:0; }
+      to   { transform:scale(1) rotate(0); opacity:1; }
+    }
+    .results-title {
+      font-family:'Fredoka One',sans-serif;
+      font-size:2.2rem; color:var(--dark); margin-bottom:6px;
+    }
+    .results-stars { font-size:2.8rem; margin:10px 0; letter-spacing:6px; }
+    .results-score {
+      font-family:'Fredoka One',sans-serif;
+      font-size:3.5rem; color:var(--dark); margin:4px 0;
+    }
+    .results-sub {
+      color:#A07050; font-size:1.05rem; font-weight:800;
+      margin-bottom:28px;
+    }
+    .results-btns {
+      display:flex; flex-direction:column; gap:12px;
+      max-width:290px; margin:0 auto;
+    }
+
+    /* ══════════════════════════════
+       CONFETTI
+    ══════════════════════════════ */
+    .confetti {
+      position:fixed; pointer-events:none; z-index:9999;
+      animation:fall linear forwards;
+    }
+    @keyframes fall {
+      0%   { transform:translateY(-30px) rotate(0deg); opacity:1; }
+      100% { transform:translateY(105vh) rotate(800deg); opacity:0; }
+    }
+
+    /* ══════════════════════════════
+       WORD MATCH SCREEN
+    ══════════════════════════════ */
+    .btn-words {
+      background: linear-gradient(135deg,#217A4B,#1E6FA8);
+      color:#fff;
+      box-shadow:0 6px 0 #0B3D5C, 0 10px 24px rgba(30,111,168,.3);
+    }
+    .btn-words:hover { transform:translateY(-3px); box-shadow:0 9px 0 #0B3D5C, 0 14px 28px rgba(30,111,168,.35); }
+
+    .wb-topbar {
+      display:flex; justify-content:space-between;
+      align-items:center; width:100%; margin-bottom:8px;
+    }
+    .wb-score-pill {
+      background:#fff; border:2.5px solid var(--blue);
+      border-radius:30px; padding:7px 18px;
+      font-family:'Fredoka One',sans-serif;
+      font-size:1.2rem; color:var(--dark);
+      display:flex; align-items:center; gap:6px;
+      box-shadow:0 3px 10px rgba(30,111,168,.2);
+    }
+    .wb-progress-wrap {
+      width:100%; background:rgba(44,24,16,.09);
+      border-radius:20px; height:11px; overflow:hidden; margin-bottom:12px;
+    }
+    .wb-progress-fill {
+      height:100%;
+      background:linear-gradient(90deg,#217A4B,#1E6FA8);
+      border-radius:20px; transition:width .5s ease;
+    }
+
+    /* word display card */
+    .wm-card {
+      background:#fff; border-radius:26px;
+      padding:28px 22px 24px; text-align:center;
+      box-shadow:0 8px 0 rgba(44,24,16,.1), 0 14px 32px var(--card-sh);
+      width:100%; margin-bottom:18px; position:relative; overflow:hidden;
+    }
+    .wm-card::before {
+      content:''; position:absolute; top:-30px; right:-30px;
+      width:100px; height:100px; border-radius:50%;
+      background:rgba(33,122,75,.07);
+    }
+    .wm-card::after {
+      content:''; position:absolute; bottom:-25px; left:-25px;
+      width:75px; height:75px; border-radius:50%;
+      background:rgba(30,111,168,.05);
+    }
+    .wm-emoji { font-size:3.2rem; display:block; margin-bottom:6px;
+      animation:pop-in .4s cubic-bezier(.175,.885,.32,1.275); }
+    .wm-geez {
+      font-size:4.2rem; color:var(--dark); line-height:1.1; display:block;
+      animation:pop-in .4s cubic-bezier(.175,.885,.32,1.275);
+    }
+    .wm-rom {
+      font-size:.85rem; color:#B09070; font-weight:800;
+      margin-top:6px; letter-spacing:.5px; font-style:italic;
+    }
+    .wm-prompt {
+      font-size:.75rem; font-weight:900; color:#C0A080;
+      text-transform:uppercase; letter-spacing:1px; margin-top:10px;
+    }
+    .wb-feedback {
+      font-family:'Fredoka One',sans-serif;
+      font-size:1.25rem; text-align:center;
+      min-height:34px; margin-top:10px; transition:all .2s;
+    }
+    /* Results word screen */
+    .wb-results-wrap { text-align:center; margin-top:24px; width:100%; }
+  
+    @media (max-width:380px) {
+      .home-title { font-size:2.4rem; }
+      .big-letter  { font-size:5rem; }
+      .flip-front  { font-size:1.7rem; }
+      .flip-back   { font-size:1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ════════════ HOME ════════════ -->
+<div class="screen active" id="home">
+  <span class="home-globe">🌍</span>
+  <h1 class="home-title">Ge'ez<br><em>ABC Adventure!</em></h1>
+  <p class="home-sub">Learn the beautiful Ethiopic alphabet ✨</p>
+
+  <div class="float-letters">
+    <span>ባ</span><span>ካ</span><span>ላ</span>
+    <span>ማ</span><span>ፋ</span><span>ዋ</span>
+  </div>
+
+  <div id="highScoreBadge" class="progress-badge" style="display:none">
+    Best Quiz Score: <span id="highScoreVal">0</span> / 10 ⭐
+  </div>
+
+  <div class="home-btns">
+    <button class="btn btn-learn" onclick="goLearn()">📖 &nbsp;Learn Letters</button>
+    <button class="btn btn-quiz"  onclick="goQuiz()">🎮 &nbsp;Play Quiz!</button>
+    <button class="btn btn-words" onclick="goWords()">📝 &nbsp;Word Match!</button>
+  </div>
+
+  <p class="home-tip">Flip cards • Earn ⭐ in quiz • Match real Ge'ez words!</p>
+</div>
+
+<!-- ════════════ LEARN ════════════ -->
+<div class="screen" id="learn">
+  <div class="top-bar">
+    <button class="btn btn-back" onclick="goHome()">← Home</button>
+    <h2 class="screen-title">📖 Learn</h2>
+    <div style="width:80px"></div>
+  </div>
+
+  <p class="learn-tip">Pick a consonant family, then tap any card to flip it!</p>
+
+  <div class="family-tabs" id="familyTabs"></div>
+
+  <div class="vowel-header">
+    <span>–e</span><span>–u</span><span>–i</span><span>–a</span><span>–ie</span><span>–</span><span>–o</span>
+  </div>
+  <div class="cards-grid" id="cardsGrid"></div>
+</div>
+
+<!-- ════════════ QUIZ ════════════ -->
+<div class="screen" id="quiz">
+  <div class="quiz-topbar">
+    <button class="btn btn-back" onclick="goHome()">← Home</button>
+    <div class="score-pill">⭐ <span id="scoreNum">0</span></div>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-fill" id="progFill" style="width:0%"></div>
+  </div>
+  <p class="q-label" id="qLabel">Question 1 of 10</p>
+
+  <div class="question-card">
+    <p class="q-prompt">What sound does this letter make?</p>
+    <span class="big-letter" id="bigLetter">ባ</span>
+  </div>
+
+  <div class="answer-grid" id="ansGrid"></div>
+  <p class="feedback" id="feedback"></p>
+</div>
+
+<!-- ════════════ RESULTS ════════════ -->
+<div class="screen" id="results">
+  <div class="results-wrap">
+    <span class="results-trophy" id="resTrophy">🏆</span>
+    <h2 class="results-title">Quiz Complete!</h2>
+    <div class="results-stars" id="resStars">⭐⭐⭐</div>
+    <div class="results-score" id="resScore">8 / 10</div>
+    <p class="results-sub" id="resSub">Awesome job!</p>
+    <div class="results-btns">
+      <button class="btn btn-quiz"  onclick="goQuiz()">🎮 Play Again!</button>
+      <button class="btn btn-learn" onclick="goLearn()">📖 Keep Learning</button>
+      <button class="btn btn-back"  onclick="goHome()" style="width:auto;align-self:center">🏠 Home</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ WORD MATCH ════════════ -->
+<div class="screen" id="words">
+  <div class="wb-topbar">
+    <button class="btn btn-back" onclick="goHome()">← Home</button>
+    <div class="wb-score-pill">⭐ <span id="wbScoreNum">0</span></div>
+  </div>
+
+  <div class="wb-progress-wrap">
+    <div class="wb-progress-fill" id="wbProgFill" style="width:0%"></div>
+  </div>
+  <p class="q-label" id="wbQLabel">Word 1 of 15</p>
+
+  <!-- word display -->
+  <div class="wm-card">
+    <span class="wm-emoji" id="wmEmoji">🌸</span>
+    <span class="wm-geez" id="wmGeez">አበባ</span>
+    <div class="wm-rom" id="wmRom">a-be-ba</div>
+    <div class="wm-prompt">What does this word mean?</div>
+  </div>
+
+  <!-- answer buttons (reuse quiz style) -->
+  <div class="answer-grid" id="wmAnsGrid"></div>
+  <p class="wb-feedback" id="wbFeedback"></p>
+</div>
+
+<!-- ════════════ WORD RESULTS ════════════ -->
+<div class="screen" id="wbResults">
+  <div class="wb-results-wrap">
+    <span class="results-trophy" id="wbTrophy">🏆</span>
+    <h2 class="results-title">Word Match Done!</h2>
+    <div class="results-stars" id="wbResStars">⭐⭐⭐</div>
+    <div class="results-score" id="wbResScore">12 / 15</div>
+    <p class="results-sub" id="wbResSub">You know so many Ge'ez words!</p>
+    <div class="results-btns">
+      <button class="btn btn-words" onclick="goWords()">📝 Play Again!</button>
+      <button class="btn btn-quiz"  onclick="goQuiz()">🎮 Try the Quiz</button>
+      <button class="btn btn-back"  onclick="goHome()" style="width:auto;align-self:center">🏠 Home</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ══════════════════════════════════════
+   DATA — 33 consonant families × 7 syllables
+   Order: 1st=e  2nd=u  3rd=i  4th=a  5th=ie  6th=bare  7th=o
+   ── Core Ge'ez (26) + Amharic additions (7) ──
+   Source: Ge'ez Typing Table + Amharic section (official PDF)
+══════════════════════════════════════ */
+const FAMILIES = [
+  /* ── 1  ሆይ  ── h */
+  { c:'H', name:'ሆይ',   emoji:'🏠', syls:[{g:'ሀ',e:'he'},{g:'ሁ',e:'hu'},{g:'ሂ',e:'hi'},{g:'ሃ',e:'ha'},{g:'ሄ',e:'hie'},{g:'ህ',e:'h'},{g:'ሆ',e:'ho'}] },
+  /* ── 2  ላዊ  ── l */
+  { c:'L', name:'ላዊ',   emoji:'🦁', syls:[{g:'ለ',e:'le'},{g:'ሉ',e:'lu'},{g:'ሊ',e:'li'},{g:'ላ',e:'la'},{g:'ሌ',e:'lie'},{g:'ል',e:'l'},{g:'ሎ',e:'lo'}] },
+  /* ── 3  ሐውት ── He (capital-H series) */
+  { c:'Ḥ', name:'ሐውት',  emoji:'🌬️', syls:[{g:'ሐ',e:'He'},{g:'ሑ',e:'Hu'},{g:'ሒ',e:'Hi'},{g:'ሓ',e:'Ha'},{g:'ሔ',e:'Hie'},{g:'ሕ',e:'H'},{g:'ሖ',e:'Ho'}] },
+  /* ── 4  ማይ  ── m */
+  { c:'M', name:'ማይ',   emoji:'🌙', syls:[{g:'መ',e:'me'},{g:'ሙ',e:'mu'},{g:'ሚ',e:'mi'},{g:'ማ',e:'ma'},{g:'ሜ',e:'mie'},{g:'ም',e:'m'},{g:'ሞ',e:'mo'}] },
+  /* ── 5  ሠውት ── ss (double-s series) */
+  { c:'Ś', name:'ሠውት',  emoji:'☀️', syls:[{g:'ሠ',e:'sse'},{g:'ሡ',e:'ssu'},{g:'ሢ',e:'ssi'},{g:'ሣ',e:'ssa'},{g:'ሤ',e:'ssie'},{g:'ሥ',e:'ss'},{g:'ሦ',e:'sso'}] },
+  /* ── 6  ርእስ ── r */
+  { c:'R', name:'ርእስ',  emoji:'🌹', syls:[{g:'ረ',e:'re'},{g:'ሩ',e:'ru'},{g:'ሪ',e:'ri'},{g:'ራ',e:'ra'},{g:'ሬ',e:'rie'},{g:'ር',e:'r'},{g:'ሮ',e:'ro'}] },
+  /* ── 7  ሳት  ── s */
+  { c:'S', name:'ሳት',   emoji:'⭐', syls:[{g:'ሰ',e:'se'},{g:'ሱ',e:'su'},{g:'ሲ',e:'si'},{g:'ሳ',e:'sa'},{g:'ሴ',e:'sie'},{g:'ስ',e:'s'},{g:'ሶ',e:'so'}] },
+  /* ── 8  ቃፍ  ── q */
+  { c:'Q', name:'ቃፍ',   emoji:'👑', syls:[{g:'ቀ',e:'qe'},{g:'ቁ',e:'qu'},{g:'ቂ',e:'qi'},{g:'ቃ',e:'qa'},{g:'ቄ',e:'qie'},{g:'ቅ',e:'q'},{g:'ቆ',e:'qo'}] },
+  /* ── 9  ቤት  ── b */
+  { c:'B', name:'ቤት',   emoji:'🐝', syls:[{g:'በ',e:'be'},{g:'ቡ',e:'bu'},{g:'ቢ',e:'bi'},{g:'ባ',e:'ba'},{g:'ቤ',e:'bie'},{g:'ብ',e:'b'},{g:'ቦ',e:'bo'}] },
+  /* ── 10 ታው  ── t */
+  { c:'T', name:'ታው',   emoji:'🌴', syls:[{g:'ተ',e:'te'},{g:'ቱ',e:'tu'},{g:'ቲ',e:'ti'},{g:'ታ',e:'ta'},{g:'ቴ',e:'tie'},{g:'ት',e:'t'},{g:'ቶ',e:'to'}] },
+  /* ── 11 ኀርም ── hh (double-h series) */
+  { c:'Ḫ', name:'ኀርም',  emoji:'🌀', syls:[{g:'ኀ',e:'hhe'},{g:'ኁ',e:'hhu'},{g:'ኂ',e:'hhi'},{g:'ኃ',e:'hha'},{g:'ኄ',e:'hhie'},{g:'ኅ',e:'hh'},{g:'ኆ',e:'hho'}] },
+  /* ── 12 ነሐስ ── n */
+  { c:'N', name:'ነሐስ',  emoji:'🌈', syls:[{g:'ነ',e:'ne'},{g:'ኑ',e:'nu'},{g:'ኒ',e:'ni'},{g:'ና',e:'na'},{g:'ኔ',e:'nie'},{g:'ን',e:'n'},{g:'ኖ',e:'no'}] },
+  /* ── 13 አልፍ ── vowel carrier */
+  { c:'A', name:'አልፍ',  emoji:'🔤', syls:[{g:'አ',e:'a'},{g:'ኡ',e:'u'},{g:'ኢ',e:'i'},{g:'ኣ',e:'ea'},{g:'ኤ',e:'ie'},{g:'እ',e:'e'},{g:'ኦ',e:'o'}] },
+  /* ── 14 ካፍ  ── k */
+  { c:'K', name:'ካፍ',   emoji:'🦘', syls:[{g:'ከ',e:'ke'},{g:'ኩ',e:'ku'},{g:'ኪ',e:'ki'},{g:'ካ',e:'ka'},{g:'ኬ',e:'kie'},{g:'ክ',e:'k'},{g:'ኮ',e:'ko'}] },
+  /* ── 15 ወዌ  ── w */
+  { c:'W', name:'ወዌ',   emoji:'🌊', syls:[{g:'ወ',e:'we'},{g:'ዉ',e:'wu'},{g:'ዊ',e:'wi'},{g:'ዋ',e:'wa'},{g:'ዌ',e:'wie'},{g:'ው',e:'w'},{g:'ዎ',e:'wo'}] },
+  /* ── 16 ዐይን ── aaa/uu/ii series */
+  { c:'ʿ', name:'ዐይን',  emoji:'👁️', syls:[{g:'ዐ',e:'aaa'},{g:'ዑ',e:'uu'},{g:'ዒ',e:'ii'},{g:'ዓ',e:'aa'},{g:'ዔ',e:'iie'},{g:'ዕ',e:'ee'},{g:'ዖ',e:'oo'}] },
+  /* ── 17 ዘይ  ── z */
+  { c:'Z', name:'ዘይ',   emoji:'🦓', syls:[{g:'ዘ',e:'ze'},{g:'ዙ',e:'zu'},{g:'ዚ',e:'zi'},{g:'ዛ',e:'za'},{g:'ዜ',e:'zie'},{g:'ዝ',e:'z'},{g:'ዞ',e:'zo'}] },
+  /* ── 18 የመነ ── y */
+  { c:'Y', name:'የመነ',  emoji:'🍋', syls:[{g:'የ',e:'ye'},{g:'ዩ',e:'yu'},{g:'ዪ',e:'yi'},{g:'ያ',e:'ya'},{g:'ዬ',e:'yie'},{g:'ይ',e:'y'},{g:'ዮ',e:'yo'}] },
+  /* ── 19 ድንት ── d */
+  { c:'D', name:'ድንት',  emoji:'🦆', syls:[{g:'ደ',e:'de'},{g:'ዱ',e:'du'},{g:'ዲ',e:'di'},{g:'ዳ',e:'da'},{g:'ዴ',e:'die'},{g:'ድ',e:'d'},{g:'ዶ',e:'do'}] },
+  /* ── 20 ገምል ── g */
+  { c:'G', name:'ገምል',  emoji:'🦊', syls:[{g:'ገ',e:'ge'},{g:'ጉ',e:'gu'},{g:'ጊ',e:'gi'},{g:'ጋ',e:'ga'},{g:'ጌ',e:'gie'},{g:'ግ',e:'g'},{g:'ጎ',e:'go'}] },
+  /* ── 21 ጠይት ── Te (capital-T series) */
+  { c:'Ṭ', name:'ጠይት',  emoji:'🌿', syls:[{g:'ጠ',e:'Te'},{g:'ጡ',e:'Tu'},{g:'ጢ',e:'Ti'},{g:'ጣ',e:'Ta'},{g:'ጤ',e:'Tie'},{g:'ጥ',e:'T'},{g:'ጦ',e:'To'}] },
+  /* ── 22 ጰይት ── Pe (capital-P series) */
+  { c:'Ṗ', name:'ጰይት',  emoji:'🦋', syls:[{g:'ጰ',e:'Pe'},{g:'ጱ',e:'Pu'},{g:'ጲ',e:'Pi'},{g:'ጳ',e:'Pa'},{g:'ጴ',e:'Pie'},{g:'ጵ',e:'P'},{g:'ጶ',e:'Po'}] },
+  /* ── 23 ጸደይ ── Se (capital-S series) */
+  { c:'Ṣ', name:'ጸደይ',  emoji:'🌸', syls:[{g:'ጸ',e:'Se'},{g:'ጹ',e:'Su'},{g:'ጺ',e:'Si'},{g:'ጻ',e:'Sa'},{g:'ጼ',e:'Sie'},{g:'ጽ',e:'S'},{g:'ጾ',e:'So'}] },
+  /* ── 24 ፀጳ  ── SSe (double-capital-S series) */
+  { c:'Ṡ', name:'ፀጳ',   emoji:'💥', syls:[{g:'ፀ',e:'SSe'},{g:'ፁ',e:'SSu'},{g:'ፂ',e:'SSi'},{g:'ፃ',e:'SSa'},{g:'ፄ',e:'SSie'},{g:'ፅ',e:'SS'},{g:'ፆ',e:'SSo'}] },
+  /* ── 25 አፍ  ── f */
+  { c:'F', name:'አፍ',   emoji:'🌺', syls:[{g:'ፈ',e:'fe'},{g:'ፉ',e:'fu'},{g:'ፊ',e:'fi'},{g:'ፋ',e:'fa'},{g:'ፌ',e:'fie'},{g:'ፍ',e:'f'},{g:'ፎ',e:'fo'}] },
+  /* ── 26 ፕሳ  ── p */
+  { c:'P', name:'ፕሳ',   emoji:'🦜', syls:[{g:'ፐ',e:'pe'},{g:'ፑ',e:'pu'},{g:'ፒ',e:'pi'},{g:'ፓ',e:'pa'},{g:'ፔ',e:'pie'},{g:'ፕ',e:'p'},{g:'ፖ',e:'po'}] },
+
+  /* ════════════════════════════════
+     AMHARIC ADDITIONAL FAMILIES (7)
+     Source: "Typing all languages" — Amharic section
+  ════════════════════════════════ */
+  /* ── 27 ሸ  ── x (Sha sound) */
+  { c:'X', name:'ሸ (sh)', emoji:'🎵', syls:[{g:'ሸ',e:'xe'},{g:'ሹ',e:'xu'},{g:'ሺ',e:'xi'},{g:'ሻ',e:'xa'},{g:'ሼ',e:'xie'},{g:'ሽ',e:'x'},{g:'ሾ',e:'xo'}] },
+  /* ── 28 ቨ  ── v */
+  { c:'V', name:'ቨ (v)',  emoji:'🎶', syls:[{g:'ቨ',e:'ve'},{g:'ቩ',e:'vu'},{g:'ቪ',e:'vi'},{g:'ቫ',e:'va'},{g:'ቬ',e:'vie'},{g:'ቭ',e:'v'},{g:'ቮ',e:'vo'}] },
+  /* ── 29 ቸ  ── c (Cha sound) */
+  { c:'c', name:'ቸ (ch)', emoji:'🎸', syls:[{g:'ቸ',e:'ce'},{g:'ቹ',e:'cu'},{g:'ቺ',e:'ci'},{g:'ቻ',e:'ca'},{g:'ቼ',e:'cie'},{g:'ች',e:'c'},{g:'ቾ',e:'co'}] },
+  /* ── 30 ኘ  ── Ne (capital-N Nya sound) */
+  { c:'Ñ', name:'ኘ (ny)', emoji:'🎹', syls:[{g:'ኘ',e:'Ne'},{g:'ኙ',e:'Nu'},{g:'ኚ',e:'Ni'},{g:'ኛ',e:'Na'},{g:'ኜ',e:'Nie'},{g:'ኝ',e:'N'},{g:'ኞ',e:'No'}] },
+  /* ── 31 ኸ  ── Ke (capital-K Kha sound) */
+  { c:'K̈', name:'ኸ (kh)', emoji:'🎺', syls:[{g:'ኸ',e:'Ke'},{g:'ኹ',e:'Ku'},{g:'ኺ',e:'Ki'},{g:'ኻ',e:'Ka'},{g:'ኼ',e:'Kie'},{g:'ኽ',e:'K'},{g:'ኾ',e:'Ko'}] },
+  /* ── 32 ዠ  ── Ze (capital-Z Zha sound) */
+  { c:'Ž', name:'ዠ (zh)', emoji:'🥁', syls:[{g:'ዠ',e:'Ze'},{g:'ዡ',e:'Zu'},{g:'ዢ',e:'Zi'},{g:'ዣ',e:'Za'},{g:'ዤ',e:'Zie'},{g:'ዥ',e:'Z'},{g:'ዦ',e:'Zo'}] },
+  /* ── 33 ጨ  ── Ce (capital-C Cha sound) */
+  { c:'C', name:'ጨ (ch)', emoji:'🎷', syls:[{g:'ጨ',e:'Ce'},{g:'ጩ',e:'Cu'},{g:'ጪ',e:'Ci'},{g:'ጫ',e:'Ca'},{g:'ጬ',e:'Cie'},{g:'ጭ',e:'C'},{g:'ጮ',e:'Co'}] },
+];
+
+const ALL_SYLS = FAMILIES.flatMap(f => f.syls);
+const TOTAL_Q  = 10;
+
+/* ── State ── */
+let learnFamily = 0;
+let quizQs = [], qIdx = 0, score = 0, highScore = 0, attempts = 0;
+
+/* ══════════════════════════════
+   AUDIO (Web Audio API)
+══════════════════════════════ */
+let ctx;
+function ac() { if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)(); return ctx; }
+function tone(freq, dur, type='sine', vol=.28) {
+  try {
+    const c=ac(), o=c.createOscillator(), g=c.createGain();
+    o.connect(g); g.connect(c.destination);
+    o.type=type; o.frequency.value=freq;
+    g.gain.setValueAtTime(vol, c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.001, c.currentTime+dur);
+    o.start(); o.stop(c.currentTime+dur);
+  } catch(e){}
+}
+function sndClick()   { tone(650,.07,'sine',.15); }
+function sndCorrect() { tone(523,.13); setTimeout(()=>tone(659,.13),110); setTimeout(()=>tone(784,.22),220); }
+function sndWrong()   { tone(200,.35,'sawtooth',.2); }
+function sndFanfare() { [523,659,784,1047].forEach((f,i)=>setTimeout(()=>tone(f,.18),i*110)); }
+
+/* ══════════════════════════════
+   CONFETTI
+══════════════════════════════ */
+const CONF_COLORS = ['#F5A623','#D9561D','#217A4B','#1E6FA8','#C0392B','#7C3FA8','#F1C40F','#27AE60'];
+function confetti(count=45) {
+  for (let i=0; i<count; i++) {
+    setTimeout(() => {
+      const el = document.createElement('div');
+      el.className = 'confetti';
+      const isCirc = Math.random()>.5;
+      Object.assign(el.style, {
+        left:  Math.random()*100+'vw',
+        top:   '-20px',
+        width: (Math.random()*8+6)+'px',
+        height:(Math.random()*8+6)+'px',
+        background: CONF_COLORS[Math.floor(Math.random()*CONF_COLORS.length)],
+        borderRadius: isCirc ? '50%' : '3px',
+        animationDuration: (Math.random()*1.8+1.8)+'s',
+        animationDelay:    (Math.random()*.4)+'s',
+      });
+      document.body.appendChild(el);
+      setTimeout(()=>el.remove(), 4000);
+    }, i*35);
+  }
+}
+
+/* ══════════════════════════════
+   NAVIGATION
+══════════════════════════════ */
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+function goHome() {
+  sndClick();
+  updateHighScoreBadge();
+  showScreen('home');
+}
+function goLearn() { sndClick(); showScreen('learn'); renderLearn(); }
+function goQuiz()  { sndClick(); initQuiz(); showScreen('quiz'); }
+
+function updateHighScoreBadge() {
+  const badge = document.getElementById('highScoreBadge');
+  if (highScore > 0) {
+    badge.style.display = 'block';
+    document.getElementById('highScoreVal').textContent = highScore;
+  }
+}
+
+/* ══════════════════════════════
+   LEARN SCREEN
+══════════════════════════════ */
+function renderLearn() {
+  /* tabs */
+  const tabs = document.getElementById('familyTabs');
+  tabs.innerHTML = '';
+  FAMILIES.forEach((f,i) => {
+    /* section divider before Amharic group (index 26) */
+    if (i === 26) {
+      const div = document.createElement('div');
+      div.style.cssText = 'width:100%;text-align:center;font-size:.7rem;font-weight:900;color:#B09070;text-transform:uppercase;letter-spacing:1px;margin:4px 0 2px;';
+      div.textContent = '── Amharic additions ──';
+      tabs.appendChild(div);
+    }
+    const t = document.createElement('button');
+    t.className = 'tab' + (i===learnFamily?' active':'');
+    t.textContent = f.emoji+' '+f.c;
+    t.title = f.name;
+    t.onclick = () => { learnFamily=i; sndClick(); renderLearn(); };
+    tabs.appendChild(t);
+  });
+
+  /* cards */
+  const grid = document.getElementById('cardsGrid');
+  grid.innerHTML = '';
+  const fam = FAMILIES[learnFamily];
+  /* update screen title to show family name */
+  document.querySelector('#learn .screen-title').textContent =
+    fam.emoji + ' ' + fam.name + ' (' + fam.c + ')';
+  fam.syls.forEach((syl,vi) => {
+    const ci = learnFamily;
+    const card = document.createElement('div');
+    card.className = 'flip-card';
+    card.innerHTML = `
+      <div class="flip-inner">
+        <div class="flip-front fc-${ci % 26}">
+          <span>${syl.g}</span>
+          <span class="card-vowel-hint">${['e','u','i','a','ie','–','o'][vi]}</span>
+        </div>
+        <div class="flip-back fb-${ci % 26}">${syl.e}</div>
+      </div>`;
+    card.onclick = () => { card.classList.toggle('flipped'); sndClick(); };
+    grid.appendChild(card);
+  });
+}
+
+/* ══════════════════════════════
+   QUIZ
+══════════════════════════════ */
+function shuffle(arr) {
+  const a=[...arr];
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+  return a;
+}
+
+function initQuiz() {
+  score=0; qIdx=0; attempts=0;
+  quizQs = shuffle(ALL_SYLS).slice(0,TOTAL_Q);
+  document.getElementById('scoreNum').textContent='0';
+  document.getElementById('feedback').textContent='';
+  renderQ();
+}
+
+function renderQ() {
+  const q = quizQs[qIdx];
+
+  /* progress */
+  document.getElementById('progFill').style.width = (qIdx/TOTAL_Q*100)+'%';
+  document.getElementById('qLabel').textContent   = `Question ${qIdx+1} of ${TOTAL_Q}`;
+
+  /* letter — re-trigger animation */
+  const el = document.getElementById('bigLetter');
+  el.style.animation='none';
+  requestAnimationFrame(()=>{ el.style.animation=''; el.textContent=q.g; });
+
+  document.getElementById('feedback').textContent='';
+
+  /* options: correct + 3 random wrong */
+  const wrongs = shuffle(ALL_SYLS.filter(s=>s.e!==q.e)).slice(0,3);
+  const opts   = shuffle([q,...wrongs]);
+  attempts = 0;
+
+  const grid = document.getElementById('ansGrid');
+  grid.innerHTML='';
+  opts.forEach(opt=>{
+    const b = document.createElement('button');
+    b.className='ans-btn';
+    b.textContent=opt.e;
+    b.onclick=()=>handleAns(b, opt.e===q.e, q.e, grid);
+    grid.appendChild(b);
+  });
+}
+
+function handleAns(btn, correct, rightAns, grid) {
+  const fb = document.getElementById('feedback');
+
+  if (correct) {
+    /* ── Correct answer ── */
+    grid.querySelectorAll('.ans-btn').forEach(b=>b.disabled=true);
+    btn.classList.add('correct');
+    /* Full star only on first try; half-credit visual on second try */
+    if (attempts === 0) {
+      score++;
+      document.getElementById('scoreNum').textContent=score;
+      fb.textContent='⭐ Correct! Amazing!';
+    } else {
+      fb.textContent='✅ Got it on the second try — nice!';
+    }
+    fb.style.color='#217A4B';
+    sndCorrect();
+    confetti(attempts===0 ? 30 : 15);
+
+    setTimeout(()=>{
+      qIdx++;
+      if(qIdx<TOTAL_Q) renderQ();
+      else showResults();
+    }, 1600);
+
+  } else {
+    attempts++;
+    btn.classList.add('wrong');
+    btn.disabled=true;          /* lock out only the wrong button */
+    sndWrong();
+
+    if (attempts < 2) {
+      /* ── First wrong: give second chance ── */
+      fb.textContent='❌ Oops! One more chance — try again! 💪';
+      fb.style.color='#D9561D';
+      /* Re-enable remaining (non-wrong) buttons */
+      grid.querySelectorAll('.ans-btn:not(:disabled)').forEach(b=>b.disabled=false);
+    } else {
+      /* ── Second wrong: reveal answer and move on ── */
+      grid.querySelectorAll('.ans-btn').forEach(b=>{
+        b.disabled=true;
+        if(b.textContent===rightAns) b.classList.add('correct');
+      });
+      fb.textContent=`💡 It was "${rightAns}" — you'll get it next time!`;
+      fb.style.color='#C0392B';
+
+      setTimeout(()=>{
+        qIdx++;
+        if(qIdx<TOTAL_Q) renderQ();
+        else showResults();
+      }, 1800);
+    }
+  }
+}
+
+function showResults() {
+  document.getElementById('progFill').style.width='100%';
+  if(score>highScore) highScore=score;
+
+  const pct = score/TOTAL_Q;
+  let trophy='🎉', stars='⭐', sub='Keep practicing — you can do it!';
+  if(pct>=.9){ trophy='🏆'; stars='⭐⭐⭐'; sub="You're a Ge'ez master! Incredible!"; sndFanfare(); confetti(60); }
+  else if(pct>=.7){ trophy='🌟'; stars='⭐⭐'; sub='Great work! Almost perfect!'; sndFanfare(); confetti(40); }
+  else if(pct>=.5){ trophy='👍'; stars='⭐'; sub='Solid effort! Try again to get more stars.'; }
+
+  document.getElementById('resTrophy').textContent=trophy;
+  document.getElementById('resStars').textContent=stars;
+  document.getElementById('resScore').textContent=`${score} / ${TOTAL_Q}`;
+  document.getElementById('resSub').textContent=sub;
+
+  showScreen('results');
+}
+
+/* ══════════════════════════════════════════════════════
+   WORD BUILDER — 20 verified 3-syllable words
+   ALL syllables use ONLY the 1st (e-form) of each family
+   Meanings sourced from Amharic/Ge'ez vocabulary research
+══════════════════════════════════════════════════════ */
+const WB_WORDS = [
+  { word:'ሰመረ', syls:['ሰ','መ','ረ'], sounds:['se','me','re'], meaning:'prospered / succeeded',   emoji:'🌟' },
+  { word:'ወረደ', syls:['ወ','ረ','ደ'], sounds:['we','re','de'], meaning:'came down / descended',    emoji:'⬇️' },
+  { word:'ወሰደ', syls:['ወ','ሰ','ደ'], sounds:['we','se','de'], meaning:'he took it',               emoji:'🤲' },
+  { word:'ደረሰ', syls:['ደ','ረ','ሰ'], sounds:['de','re','se'], meaning:'he arrived / reached',     emoji:'🏁' },
+  { word:'ፈቀደ', syls:['ፈ','ቀ','ደ'], sounds:['fe','qe','de'], meaning:'he allowed / permitted',   emoji:'✅' },
+  { word:'ወደቀ', syls:['ወ','ደ','ቀ'], sounds:['we','de','qe'], meaning:'he fell down',              emoji:'😵' },
+  { word:'ወለደ', syls:['ወ','ለ','ደ'], sounds:['we','le','de'], meaning:'gave birth',               emoji:'👶' },
+  { word:'ነፈሰ', syls:['ነ','ፈ','ሰ'], sounds:['ne','fe','se'], meaning:'he breathed / blew',       emoji:'💨' },
+  { word:'ሐሰበ', syls:['ሐ','ሰ','በ'], sounds:['He','se','be'], meaning:'he thought / calculated',  emoji:'💭' },
+  { word:'ሰወረ', syls:['ሰ','ወ','ረ'], sounds:['se','we','re'], meaning:'he hid / concealed',       emoji:'🙈' },
+  { word:'ለወጠ', syls:['ለ','ወ','ጠ'], sounds:['le','we','Te'], meaning:'he changed / transformed', emoji:'🔄' },
+  { word:'ከፈለ', syls:['ከ','ፈ','ለ'], sounds:['ke','fe','le'], meaning:'he paid / divided',        emoji:'💰' },
+  { word:'ወደደ', syls:['ወ','ደ','ደ'], sounds:['we','de','de'], meaning:'he loved',                 emoji:'❤️' },
+  { word:'ሐደሰ', syls:['ሐ','ደ','ሰ'], sounds:['He','de','se'], meaning:'he renewed / made new',   emoji:'✨' },
+  { word:'ፈሰሰ', syls:['ፈ','ሰ','ሰ'], sounds:['fe','se','se'], meaning:'it flowed / spilled',      emoji:'💧' },
+  { word:'ሐፈረ', syls:['ሐ','ፈ','ረ'], sounds:['He','fe','re'], meaning:'he was ashamed',            emoji:'😳' },
+  { word:'ወሰነ', syls:['ወ','ሰ','ነ'], sounds:['we','se','ne'], meaning:'he decided / set limits',  emoji:'🎯' },
+  { word:'ከፈተ', syls:['ከ','ፈ','ተ'], sounds:['ke','fe','te'], meaning:'he opened',                emoji:'🚪' },
+  { word:'ፈለሰ', syls:['ፈ','ለ','ሰ'], sounds:['fe','le','se'], meaning:'he migrated / moved',      emoji:'🦅' },
+  { word:'ሰፈረ', syls:['ሰ','ፈ','ረ'], sounds:['se','fe','re'], meaning:'he settled / camped',      emoji:'🏕️' },
+];
+
+/* ── Word Builder state ── */
+let wbQs = [], wbWIdx = 0, wbWScore = 0;
+let wbSlotData = [null, null, null];  /* which original tile index is in each slot */
+let wbTileUsed = [false, false, false];
+let wbAnswered = false;
+const WB_TOTAL = 10;
+
+function goWords() {
+  sndClick();
+  wbWScore = 0; wbWIdx = 0;
+  wbQs = shuffle([...WB_WORDS]).slice(0, WB_TOTAL);
+  document.getElementById('wbScoreNum').textContent = '0';
+  document.getElementById('wbFeedback').textContent = '';
+  document.getElementById('wbWordReveal').textContent = '';
+  showScreen('words');
+  renderWBWord();
+}
+
+function renderWBWord() {
+  const w = wbQs[wbWIdx];
+  wbAnswered = false;
+  wbSlotData = [null, null, null];
+  wbTileUsed = [false, false, false];
+
+  /* progress */
+  document.getElementById('wbProgFill').style.width = (wbWIdx / WB_TOTAL * 100) + '%';
+  document.getElementById('wbQLabel').textContent = `Word ${wbWIdx + 1} of ${WB_TOTAL}`;
+
+  /* meaning card */
+  const emojiEl = document.getElementById('wbEmoji');
+  emojiEl.style.animation = 'none';
+  requestAnimationFrame(() => { emojiEl.style.animation = ''; emojiEl.textContent = w.emoji; });
+  document.getElementById('wbMeaning').textContent = '"' + w.meaning + '"';
+
+  /* feedback reset */
+  document.getElementById('wbFeedback').textContent = '';
+  document.getElementById('wbWordReveal').textContent = '';
+
+  /* clear slots */
+  [0,1,2].forEach(i => {
+    const s = document.getElementById('wbS' + i);
+    s.className = 'wb-slot';
+    s.innerHTML = '<span class="wb-slot-label">' + (i===0?'1st':i===1?'2nd':'3rd') + '</span>';
+  });
+
+  /* create shuffled tile order */
+  const order = shuffle([0,1,2]);
+  const tiles = document.getElementById('wbTiles');
+  tiles.innerHTML = '';
+  order.forEach((origIdx, displayPos) => {
+    const btn = document.createElement('button');
+    btn.className = `wb-tile wt-${displayPos}`;
+    btn.id = `wbTile${origIdx}`;
+    btn.dataset.orig = origIdx;
+    btn.innerHTML = `<span>${w.syls[origIdx]}</span><span class="wb-tile-label">${w.sounds[origIdx]}</span>`;
+    btn.onclick = () => placeTile(origIdx);
+    tiles.appendChild(btn);
+  });
+}
+
+function placeTile(origIdx) {
+  if (wbAnswered) return;
+  if (wbTileUsed[origIdx]) return;
+
+  /* find first empty slot */
+  const slotIdx = wbSlotData.findIndex(v => v === null);
+  if (slotIdx === -1) return;
+
+  /* fill slot */
+  wbSlotData[slotIdx] = origIdx;
+  wbTileUsed[origIdx] = true;
+  const w = wbQs[wbWIdx];
+  const s = document.getElementById('wbS' + slotIdx);
+  s.className = 'wb-slot filled';
+  s.innerHTML = `<span style="font-size:2.2rem">${w.syls[origIdx]}</span>
+                 <span class="wb-slot-label">${w.sounds[origIdx]}</span>`;
+
+  /* mark tile as used */
+  document.getElementById('wbTile' + origIdx).classList.add('used');
+  sndClick();
+
+  /* if all 3 filled → auto-check */
+  if (wbSlotData.every(v => v !== null)) checkWBWord();
+}
+
+function returnTile(slotIdx) {
+  if (wbAnswered) return;
+  const origIdx = wbSlotData[slotIdx];
+  if (origIdx === null) return;
+
+  /* clear slot */
+  wbSlotData[slotIdx] = null;
+  wbTileUsed[origIdx] = false;
+  const s = document.getElementById('wbS' + slotIdx);
+  s.className = 'wb-slot';
+  s.innerHTML = '<span class="wb-slot-label">' + (slotIdx===0?'1st':slotIdx===1?'2nd':'3rd') + '</span>';
+
+  /* un-use tile */
+  document.getElementById('wbTile' + origIdx).classList.remove('used');
+  sndClick();
+}
+
+function checkWBWord() {
+  wbAnswered = true;
+  const w = wbQs[wbWIdx];
+  /* correct if slot i contains the tile that belongs in position i */
+  const correct = wbSlotData[0]===0 && wbSlotData[1]===1 && wbSlotData[2]===2;
+  const fb = document.getElementById('wbFeedback');
+  const rev = document.getElementById('wbWordReveal');
+
+  if (correct) {
+    [0,1,2].forEach(i => document.getElementById('wbS'+i).classList.add('correct-glow'));
+    wbWScore++;
+    document.getElementById('wbScoreNum').textContent = wbWScore;
+    fb.textContent = '🌟 Perfect! ' + w.word + ' = ' + w.meaning;
+    fb.style.color = '#217A4B';
+    sndCorrect(); confetti(30);
+    rev.textContent = '';
+  } else {
+    [0,1,2].forEach(i => document.getElementById('wbS'+i).classList.add('wrong-shake'));
+    fb.textContent = '❌ Not quite! The answer was:';
+    fb.style.color = '#C0392B';
+    rev.textContent = w.syls[0] + ' + ' + w.syls[1] + ' + ' + w.syls[2] + ' = ' + w.word;
+    sndWrong();
+    /* highlight correct tiles */
+    [0,1,2].forEach(i => {
+      const t = document.getElementById('wbTile' + i);
+      if (t) t.style.boxShadow = '0 0 0 3px var(--green)';
+    });
+  }
+
+  setTimeout(() => {
+    wbWIdx++;
+    if (wbWIdx < WB_TOTAL) renderWBWord();
+    else showWBResults();
+  }, correct ? 1600 : 2200);
+}
+
+function showWBResults() {
+  document.getElementById('wbProgFill').style.width = '100%';
+  if (wbWScore > highScore) highScore = wbWScore;
+
+  const pct = wbWScore / WB_TOTAL;
+  let trophy = '🎉', stars = '⭐', sub = 'Keep practising — you\'ll get there!';
+  if (pct >= .9) { trophy = '🏆'; stars = '⭐⭐⭐'; sub = 'You\'re a Ge\'ez word master!'; sndFanfare(); confetti(60); }
+  else if (pct >= .7) { trophy = '🌟'; stars = '⭐⭐'; sub = 'Great building skills!'; sndFanfare(); confetti(40); }
+  else if (pct >= .5) { trophy = '👍'; stars = '⭐'; sub = 'Solid effort! Try again for more stars.'; }
+
+  document.getElementById('wbTrophy').textContent = trophy;
+  document.getElementById('wbResStars').textContent = stars;
+  document.getElementById('wbResScore').textContent = `${wbWScore} / ${WB_TOTAL}`;
+  document.getElementById('wbResSub').textContent = sub;
+  showScreen('wbResults');
+}
+
+/* ══════════════════════════════════════
+   WORD MATCH — 35 meaningful Ge'ez/Amharic words
+   Sourced from Amharic/Ge'ez dictionaries & common vocabulary
+   Each word starts with the first (-e) form of its letter family
+══════════════════════════════════════ */
+const WORDS = [
+  /* ── ሀ  H-family  (he) ── */
+  { w:'ሀገር',   rom:'ha-ger',    m:'Country',      e:'🌍' },
+  { w:'ሀብት',   rom:'habt',      m:'Wealth',       e:'💰' },
+  /* ── ሐ  Ḥ-family  (He) ── */
+  { w:'ሐቅ',    rom:'haq',       m:'Truth',        e:'✅' },
+  { w:'ሐሳብ',   rom:'ha-sab',    m:'Idea',         e:'💡' },
+  /* ── መ  M-family  (me) ── */
+  { w:'መስቀል',  rom:'mes-qel',   m:'Cross',        e:'✝️' },
+  { w:'መቀሌ',   rom:'me-qe-le',  m:'Mekele',       e:'🏙️' },
+  { w:'መስኮት',  rom:'mes-kot',   m:'Window',       e:'🪟' },
+  /* ── ሰ  S-family  (se) ── */
+  { w:'ሰማይ',   rom:'se-may',    m:'Sky/Heaven',   e:'🌤️' },
+  { w:'ሰው',    rom:'sew',       m:'Person',       e:'👤' },
+  { w:'ሰመረ',   rom:'se-me-re',  m:'Prospered',    e:'🌟' },
+  { w:'ሰርግ',   rom:'serg',      m:'Wedding',      e:'💒' },
+  /* ── ቀ  Q-family  (qe) ── */
+  { w:'ቀን',    rom:'qen',       m:'Day',          e:'☀️' },
+  { w:'ቀለም',   rom:'qe-lem',    m:'Color / Ink',  e:'🎨' },
+  /* ── በ  B-family  (be) ── */
+  { w:'በዓል',   rom:'be-al',     m:'Holiday',      e:'🎉' },
+  { w:'በሬ',    rom:'be-re',     m:'Ox / Bull',    e:'🐂' },
+  /* ── ተ  T-family  (te) ── */
+  { w:'ተስፋ',   rom:'tes-fa',    m:'Hope',         e:'🌟' },
+  /* ── ነ  N-family  (ne) ── */
+  { w:'ነፋስ',   rom:'ne-fas',    m:'Wind / Breath',e:'💨' },
+  { w:'ነጭ',    rom:'nech',      m:'White',        e:'⬜' },
+  { w:'ነገር',   rom:'ne-ger',    m:'Thing / Matter',e:'📦' },
+  /* ── አ  A-family  (a) ── */
+  { w:'አበባ',   rom:'a-be-ba',   m:'Flower',       e:'🌸' },
+  { w:'አንበሳ',  rom:'an-be-sa',  m:'Lion',         e:'🦁' },
+  { w:'አምላክ',  rom:'am-lak',    m:'God',          e:'✨' },
+  /* ── ወ  W-family  (we) ── */
+  { w:'ወርቅ',   rom:'werq',      m:'Gold',         e:'🥇' },
+  { w:'ወንዝ',   rom:'wenz',      m:'River',        e:'🌊' },
+  { w:'ወዳጅ',   rom:'we-daj',    m:'Friend',       e:'🤝' },
+  { w:'ወተት',   rom:'we-tet',    m:'Milk',         e:'🥛' },
+  /* ── ዐ  ʿ-family (aaa) ── */
+  { w:'ዓለም',   rom:'a-lem',     m:'World',        e:'🌍' },
+  { w:'ዓይን',   rom:'ayn',       m:'Eye',          e:'👁️' },
+  /* ── ዘ  Z-family  (ze) ── */
+  { w:'ዘፈን',   rom:'ze-fen',    m:'Song',         e:'🎵' },
+  { w:'ዘይት',   rom:'zeyt',      m:'Oil',          e:'🫙' },
+  /* ── ደ  D-family  (de) ── */
+  { w:'ደስታ',   rom:'des-ta',    m:'Happiness',    e:'😊' },
+  { w:'ደን',    rom:'den',       m:'Forest',       e:'🌲' },
+  /* ── ገ  G-family  (ge) ── */
+  { w:'ገበያ',   rom:'ge-be-ya',  m:'Market',       e:'🏪' },
+  /* ── ጸ  Ṣ-family  (Se) ── */
+  { w:'ጸሎት',   rom:'se-lot',    m:'Prayer',       e:'🙏' },
+  { w:'ጸሐይ',   rom:'se-hay',    m:'Sun',          e:'☀️' },
+  /* ── ፈ  F-family  (fe) ── */
+  { w:'ፈረስ',   rom:'fe-res',    m:'Horse',        e:'🐴' },
+  /* ── Amharic additions ── */
+  { w:'ጨው',    rom:'chew',      m:'Salt',         e:'🧂' },
+  { w:'ጨዋ',    rom:'che-wa',    m:'Polite',       e:'🎩' },
+  { w:'ቸር',    rom:'cher',      m:'Kind / Generous',e:'🤗' },
+  { w:'ሻሂ',    rom:'sha-hi',    m:'Tea',          e:'🍵' },
+];
+
+const WM_TOTAL = 15;
+let wmQs=[], wmIdx=0, wmScore=0, wmAttempts=0, wmHighScore=0;
+
+function goWords() {
+  sndClick();
+  initWords();
+  showScreen('words');
+}
+
+function initWords() {
+  wmScore=0; wmIdx=0; wmAttempts=0;
+  wmQs = shuffle(WORDS).slice(0, WM_TOTAL);
+  document.getElementById('wbScoreNum').textContent='0';
+  document.getElementById('wbFeedback').textContent='';
+  renderWord();
+}
+
+function renderWord() {
+  const q = wmQs[wmIdx];
+
+  /* progress */
+  document.getElementById('wbProgFill').style.width = (wmIdx/WM_TOTAL*100)+'%';
+  document.getElementById('wbQLabel').textContent   = `Word ${wmIdx+1} of ${WM_TOTAL}`;
+
+  /* animate word + emoji */
+  const geezEl = document.getElementById('wmGeez');
+  const emojiEl = document.getElementById('wmEmoji');
+  geezEl.style.animation='none';
+  emojiEl.style.animation='none';
+  requestAnimationFrame(()=>{
+    geezEl.style.animation=''; geezEl.textContent=q.w;
+    emojiEl.style.animation=''; emojiEl.textContent=q.e;
+    document.getElementById('wmRom').textContent=q.rom;
+  });
+
+  document.getElementById('wbFeedback').textContent='';
+  wmAttempts=0;
+
+  /* 4 options: correct + 3 random wrong meanings */
+  const wrongs = shuffle(WORDS.filter(w=>w.m!==q.m)).slice(0,3);
+  const opts   = shuffle([q,...wrongs]);
+
+  const grid = document.getElementById('wmAnsGrid');
+  grid.innerHTML='';
+  opts.forEach(opt=>{
+    const b = document.createElement('button');
+    b.className='ans-btn';
+    b.textContent=opt.m;
+    b.onclick=()=>handleWordAns(b, opt.m===q.m, q.m, grid);
+    grid.appendChild(b);
+  });
+}
+
+function handleWordAns(btn, correct, rightAns, grid) {
+  const fb = document.getElementById('wbFeedback');
+
+  if (correct) {
+    grid.querySelectorAll('.ans-btn').forEach(b=>b.disabled=true);
+    btn.classList.add('correct');
+    if (wmAttempts===0) {
+      wmScore++;
+      document.getElementById('wbScoreNum').textContent=wmScore;
+      fb.textContent='⭐ Correct! Amazing!';
+    } else {
+      fb.textContent='✅ Got it on the second try — nice!';
+    }
+    fb.style.color='#217A4B';
+    sndCorrect();
+    confetti(wmAttempts===0 ? 30 : 15);
+
+    setTimeout(()=>{
+      wmIdx++;
+      if(wmIdx<WM_TOTAL) renderWord();
+      else showWordResults();
+    }, 1600);
+
+  } else {
+    wmAttempts++;
+    btn.classList.add('wrong');
+    btn.disabled=true;
+    sndWrong();
+
+    if (wmAttempts < 2) {
+      fb.textContent='❌ Oops! One more chance — try again! 💪';
+      fb.style.color='#D9561D';
+      grid.querySelectorAll('.ans-btn:not(:disabled)').forEach(b=>b.disabled=false);
+    } else {
+      grid.querySelectorAll('.ans-btn').forEach(b=>{
+        b.disabled=true;
+        if(b.textContent===rightAns) b.classList.add('correct');
+      });
+      fb.textContent=`💡 It means "${rightAns}" — remember it!`;
+      fb.style.color='#C0392B';
+      setTimeout(()=>{
+        wmIdx++;
+        if(wmIdx<WM_TOTAL) renderWord();
+        else showWordResults();
+      }, 1900);
+    }
+  }
+}
+
+function showWordResults() {
+  document.getElementById('wbProgFill').style.width='100%';
+  if(wmScore>wmHighScore) wmHighScore=wmScore;
+
+  const pct = wmScore/WM_TOTAL;
+  let trophy='🎉', stars='⭐', sub='Keep practicing — the words will stick!';
+  if(pct>=.9){ trophy='🏆'; stars='⭐⭐⭐'; sub="You're a Ge'ez word master! Incredible!"; sndFanfare(); confetti(60); }
+  else if(pct>=.7){ trophy='🌟'; stars='⭐⭐'; sub='Great work! Almost a word wizard!'; sndFanfare(); confetti(40); }
+  else if(pct>=.5){ trophy='👍'; stars='⭐'; sub='Solid effort! Try again to learn more words.'; }
+
+  document.getElementById('wbTrophy').textContent=trophy;
+  document.getElementById('wbResStars').textContent=stars;
+  document.getElementById('wbResScore').textContent=`${wmScore} / ${WM_TOTAL}`;
+  document.getElementById('wbResSub').textContent=sub;
+
+  showScreen('wbResults');
+}
+
+/* ── Init ── */
+renderLearn();
+</script>
+</body>
+</html>
