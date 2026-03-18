@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ge'ez ABC Adventure 🌟</title>
+  <title>ፊደል Fidel — Learn Ge'ez Script</title>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -492,7 +492,325 @@
     }
     /* Results word screen */
     .wb-results-wrap { text-align:center; margin-top:24px; width:100%; }
-  
+
+    .btn-phrases {
+      background: linear-gradient(135deg,#006064,#00838F);
+      color:#fff; box-shadow:0 6px 0 #003D40, 0 10px 24px rgba(0,96,100,.3);
+    }
+    .btn-phrases:hover { transform:translateY(-3px); }
+
+    .btn-typing {
+      background: linear-gradient(135deg,#4A148C,#7B1FA2);
+      color:#fff; box-shadow:0 6px 0 #2A0060, 0 10px 24px rgba(74,20,140,.3);
+    }
+    .btn-typing:hover { transform:translateY(-3px); }
+
+    /* ══════════════════════════════
+       ONBOARDING SCREEN
+    ══════════════════════════════ */
+    .onboard-hero {
+      font-size:4.5rem; margin-top:20px;
+      animation:bobble 3s ease-in-out infinite;
+    }
+    .onboard-title {
+      font-family:'Fredoka One',sans-serif;
+      font-size:2rem; color:var(--dark); text-align:center; margin:10px 0 6px;
+    }
+    .onboard-sub {
+      color:#A07050; font-size:.9rem; font-weight:800;
+      text-align:center; margin-bottom:20px;
+    }
+    .onboard-steps {
+      width:100%; display:flex; flex-direction:column; gap:12px; margin-bottom:22px;
+    }
+    .onboard-step {
+      background:#fff; border-radius:18px; padding:16px 18px;
+      display:flex; align-items:center; gap:14px;
+      box-shadow:0 4px 14px var(--card-sh);
+      border-left:5px solid var(--gold);
+    }
+    .onboard-step .step-icon { font-size:2rem; flex-shrink:0; }
+    .onboard-step .step-body h4 {
+      font-family:'Fredoka One',sans-serif; font-size:1.05rem; color:var(--dark); margin-bottom:3px;
+    }
+    .onboard-step .step-body p {
+      font-size:.78rem; color:#A07050; font-weight:700; line-height:1.4;
+    }
+    .onboard-step:nth-child(2) { border-left-color:var(--green); }
+    .onboard-step:nth-child(3) { border-left-color:var(--blue); }
+    .onboard-step:nth-child(4) { border-left-color:var(--purple); }
+    .onboard-lang-flag {
+      display:flex; gap:10px; justify-content:center; margin-bottom:16px;
+    }
+    .lang-pill {
+      padding:9px 16px; border-radius:20px; cursor:pointer;
+      font-family:'Fredoka One',sans-serif; font-size:.9rem;
+      border:2.5px solid rgba(44,24,16,.15);
+      background:#fff; color:var(--dark); transition:all .14s;
+      box-shadow:0 2px 8px rgba(0,0,0,.07);
+    }
+    .lang-pill.active { background:var(--dark); color:#fff; border-color:var(--dark); }
+    .lang-note {
+      font-size:.75rem; font-weight:800; color:#B09070;
+      text-align:center; margin-bottom:14px;
+    }
+
+    /* ══════════════════════════════
+       EVERYDAY PHRASES
+    ══════════════════════════════ */
+    .ph-scene-tabs {
+      display:flex; gap:7px; flex-wrap:wrap;
+      justify-content:center; margin:8px 0 14px; width:100%;
+    }
+    .ph-tab {
+      padding:8px 13px; border-radius:16px;
+      border:2.5px solid rgba(44,24,16,.12);
+      background:#fff; font-family:'Fredoka One',sans-serif;
+      font-size:.85rem; cursor:pointer; transition:all .14s;
+      color:var(--dark); box-shadow:0 2px 7px rgba(0,0,0,.07);
+    }
+    .ph-tab.active { background:var(--green); color:#fff; border-color:var(--green); transform:scale(1.06); }
+
+    .ph-card {
+      background:#fff; border-radius:22px;
+      width:100%; margin-bottom:14px;
+      box-shadow:0 7px 0 rgba(44,24,16,.08), 0 12px 26px var(--card-sh);
+      overflow:hidden;
+    }
+    .ph-scene-banner {
+      padding:10px 16px 8px;
+      font-size:.7rem; font-weight:900; text-transform:uppercase;
+      letter-spacing:1px; color:#fff;
+    }
+    .ph-body { padding:16px 18px 18px; }
+    .ph-geez-big {
+      font-size:2rem; color:var(--dark);
+      line-height:1.35; margin-bottom:6px; display:block;
+    }
+    .ph-phonetic {
+      font-family:'Fredoka One',sans-serif;
+      font-size:1.15rem; color:var(--orange); margin-bottom:4px;
+    }
+    .ph-english {
+      font-size:.9rem; color:#888; font-weight:800; margin-bottom:10px;
+    }
+    .ph-context {
+      font-size:.75rem; color:#B09070; font-weight:800;
+      background:#FFF8F0; border-radius:10px; padding:8px 12px;
+      line-height:1.5;
+    }
+    .ph-nav { display:flex; gap:10px; width:100%; margin-bottom:10px; }
+    .ph-nav-btn {
+      flex:1; padding:13px; border:none; border-radius:14px;
+      font-family:'Fredoka One',sans-serif; font-size:1rem;
+      cursor:pointer; transition:transform .12s;
+    }
+    .ph-prev { background:#F0EDE8; color:var(--dark); box-shadow:0 4px 0 #DDD; }
+    .ph-next { background:var(--green); color:#fff; box-shadow:0 4px 0 #0F3D23; }
+    .ph-nav-btn:hover { transform:translateY(-2px); }
+    .ph-counter {
+      text-align:center; font-size:.75rem; font-weight:900;
+      color:#B09070; margin-bottom:12px;
+    }
+
+    /* ══════════════════════════════
+       TYPING CHALLENGE
+    ══════════════════════════════ */
+    .tc-topbar { display:flex; justify-content:space-between; align-items:center; width:100%; margin-bottom:8px; }
+    .tc-score-pill {
+      background:#fff; border:2.5px solid var(--purple);
+      border-radius:30px; padding:7px 18px;
+      font-family:'Fredoka One',sans-serif; font-size:1.2rem; color:var(--dark);
+      display:flex; align-items:center; gap:6px;
+      box-shadow:0 3px 10px rgba(74,20,140,.2);
+    }
+    .tc-progress-wrap {
+      width:100%; background:rgba(44,24,16,.09);
+      border-radius:20px; height:11px; overflow:hidden; margin-bottom:12px;
+    }
+    .tc-progress-fill {
+      height:100%;
+      background:linear-gradient(90deg,#7B1FA2,#4A148C);
+      border-radius:20px; transition:width .5s ease;
+    }
+    .tc-letter-card {
+      background:#fff; border-radius:26px;
+      padding:30px 20px 24px; text-align:center;
+      box-shadow:0 8px 0 rgba(44,24,16,.1), 0 14px 30px var(--card-sh);
+      width:100%; margin-bottom:16px;
+    }
+    .tc-prompt {
+      font-size:.75rem; font-weight:900; color:#C0A080;
+      text-transform:uppercase; letter-spacing:1px; margin-bottom:10px;
+    }
+    .tc-big { font-size:7rem; line-height:1.05; color:var(--dark); display:block;
+      animation:pop-in .35s cubic-bezier(.175,.885,.32,1.275); }
+    .tc-family-hint {
+      font-size:.75rem; color:#CCC; font-weight:800; margin-top:6px;
+    }
+
+    .tc-input-row {
+      display:flex; gap:10px; width:100%; margin-bottom:10px;
+    }
+    .tc-input {
+      flex:1; padding:16px 18px;
+      border:3px solid rgba(44,24,16,.15); border-radius:16px;
+      font-family:'Fredoka One',sans-serif; font-size:1.5rem;
+      color:var(--dark); background:#fff; outline:none;
+      box-shadow:0 3px 10px rgba(0,0,0,.07);
+      transition:border-color .15s;
+    }
+    .tc-input:focus { border-color:var(--purple); }
+    .tc-input.correct { border-color:var(--green); background:#F0FFF5; }
+    .tc-input.wrong   { border-color:var(--red);   background:#FFF0F0; animation:shake .4s; }
+    .tc-submit {
+      padding:16px 20px; border:none; border-radius:16px;
+      background:var(--purple); color:#fff;
+      font-family:'Fredoka One',sans-serif; font-size:1rem;
+      cursor:pointer; box-shadow:0 5px 0 #2A0060;
+      transition:transform .12s;
+    }
+    .tc-submit:hover { transform:translateY(-3px); }
+    .tc-submit:active { transform:translateY(1px); }
+
+    .tc-feedback {
+      font-family:'Fredoka One',sans-serif; font-size:1.2rem;
+      text-align:center; min-height:32px; margin-bottom:6px;
+    }
+    .tc-skip {
+      background:none; border:none; color:#CCC;
+      font-family:'Fredoka One',sans-serif; font-size:.85rem;
+      cursor:pointer; text-decoration:underline; display:block; margin:0 auto;
+    }
+    .tc-skip:hover { color:#A07050; }
+
+    /* ══════════════════════════════
+       DIASPORA MODE
+    ══════════════════════════════ */
+    .btn-diaspora {
+      background: linear-gradient(135deg,#8B1A1A,#C0392B,#E67E22);
+      color:#fff;
+      box-shadow:0 6px 0 #5C1010, 0 10px 24px rgba(139,26,26,.35);
+      font-size:1.35rem;
+    }
+    .btn-diaspora:hover { transform:translateY(-3px); box-shadow:0 9px 0 #5C1010, 0 14px 28px rgba(139,26,26,.4); }
+
+    .d-cats {
+      display:flex; gap:8px; flex-wrap:wrap;
+      justify-content:center; margin:8px 0 14px; width:100%;
+    }
+    .d-cat {
+      padding:9px 15px;
+      border:2.5px solid rgba(44,24,16,.12);
+      border-radius:20px; background:#fff;
+      font-family:'Fredoka One',sans-serif; font-size:.88rem;
+      cursor:pointer; transition:all .14s; color:var(--dark);
+      box-shadow:0 2px 8px rgba(0,0,0,.07);
+    }
+    .d-cat.active { background:var(--dark); color:#fff; border-color:var(--dark); transform:scale(1.06); }
+
+    .d-phrase-card {
+      background:#fff; border-radius:24px;
+      padding:24px 20px 20px; width:100%; margin-bottom:14px;
+      box-shadow:0 8px 0 rgba(44,24,16,.09), 0 12px 28px var(--card-sh);
+      position:relative; overflow:hidden;
+    }
+    .d-phrase-card::after {
+      content:''; position:absolute; top:-40px; right:-40px;
+      width:120px; height:120px; border-radius:50%;
+      background:rgba(139,26,26,.05); pointer-events:none;
+    }
+    .d-card-tag {
+      font-size:.65rem; font-weight:900; color:#C08060;
+      text-transform:uppercase; letter-spacing:1px; margin-bottom:8px;
+    }
+    .d-fidel {
+      font-size:3.4rem; color:var(--dark); display:block;
+      line-height:1.2; margin-bottom:4px;
+    }
+    .d-phonetic {
+      font-family:'Fredoka One',sans-serif;
+      font-size:1.45rem; color:var(--orange); margin-bottom:4px;
+    }
+    .d-english { font-size:1rem; color:#888; font-weight:800; }
+    .d-tap-hint {
+      font-size:.68rem; color:#CCC; font-weight:800;
+      text-align:right; margin-top:10px; text-transform:uppercase;
+    }
+
+    /* cover that flips away */
+    .d-cover {
+      position:absolute; inset:0; border-radius:24px;
+      background:linear-gradient(135deg,#8B1A1A,#C0392B);
+      display:flex; align-items:center; justify-content:center;
+      flex-direction:column; gap:8px; cursor:pointer;
+      transition:opacity .3s;
+      z-index:2;
+    }
+    .d-cover.hidden { opacity:0; pointer-events:none; }
+    .d-cover .cov-emoji { font-size:3rem; }
+    .d-cover .cov-label {
+      font-family:'Fredoka One',sans-serif;
+      font-size:1.05rem; color:rgba(255,255,255,.85);
+    }
+
+    .d-nav {
+      display:flex; gap:12px; justify-content:center;
+      width:100%; margin-bottom:12px;
+    }
+    .d-nav-btn {
+      flex:1; padding:14px 0;
+      border:none; border-radius:16px;
+      font-family:'Fredoka One',sans-serif; font-size:1.1rem;
+      cursor:pointer; transition:transform .12s, box-shadow .12s;
+      display:flex; align-items:center; justify-content:center; gap:8px;
+    }
+    .d-prev { background:#F0EDE8; color:var(--dark); box-shadow:0 4px 0 #DDD; }
+    .d-next { background:var(--dark); color:#fff; box-shadow:0 4px 0 #111; }
+    .d-nav-btn:hover { transform:translateY(-3px); }
+    .d-nav-btn:active { transform:translateY(1px); }
+
+    .d-dots { display:flex; gap:6px; justify-content:center; margin-bottom:14px; }
+    .d-dot { width:9px; height:9px; border-radius:50%; background:rgba(44,24,16,.14); transition:all .2s; }
+    .d-dot.seen { background:rgba(44,24,16,.35); }
+    .d-dot.curr { background:var(--orange); transform:scale(1.3); }
+
+    .d-breakdown {
+      background:#FFF8F0; border-radius:18px;
+      padding:14px 16px; width:100%; margin-bottom:12px;
+      border:2px solid rgba(245,166,35,.3);
+    }
+    .d-breakdown-title {
+      font-size:.7rem; font-weight:900; color:#C08060;
+      text-transform:uppercase; letter-spacing:1px; margin-bottom:10px;
+    }
+    .d-syllables { display:flex; gap:8px; flex-wrap:wrap; }
+    .d-syl-chip {
+      background:#fff; border-radius:12px;
+      padding:8px 12px; border:2px solid rgba(44,24,16,.1);
+      text-align:center; box-shadow:0 2px 6px rgba(0,0,0,.07);
+    }
+    .d-syl-chip .syl-geez  { font-size:1.6rem; color:var(--dark); display:block; }
+    .d-syl-chip .syl-sound { font-size:.7rem; font-weight:900; color:var(--orange); }
+
+    .d-fact {
+      background:linear-gradient(135deg,#1B3A5C,#1E6FA8);
+      border-radius:16px; padding:12px 16px; width:100%;
+      color:#fff; font-size:.82rem; font-weight:800; line-height:1.5;
+      display:flex; gap:10px; align-items:flex-start; margin-bottom:10px;
+    }
+    .d-fact-icon { font-size:1.4rem; flex-shrink:0; }
+
+    .d-progress-label {
+      font-size:.75rem; font-weight:900; color:#B09070;
+      text-align:center; margin-bottom:6px;
+    }
+
+    @media (max-width:380px) {
+      .d-fidel { font-size:2.6rem; }
+      .d-phonetic { font-size:1.2rem; }
+    }
+
     @media (max-width:380px) {
       .home-title { font-size:2.4rem; }
       .big-letter  { font-size:5rem; }
@@ -506,8 +824,8 @@
 <!-- ════════════ HOME ════════════ -->
 <div class="screen active" id="home">
   <span class="home-globe">🌍</span>
-  <h1 class="home-title">Ge'ez<br><em>ABC Adventure!</em></h1>
-  <p class="home-sub">Learn the beautiful Ethiopic alphabet ✨</p>
+  <h1 class="home-title">ፊደል<br><em>Fidel Learning</em></h1>
+  <p class="home-sub">The Ge'ez script — for Ethiopians &amp; Eritreans in the diaspora 🇪🇹🇪🇷</p>
 
   <div class="float-letters">
     <span>ባ</span><span>ካ</span><span>ላ</span>
@@ -519,12 +837,15 @@
   </div>
 
   <div class="home-btns">
-    <button class="btn btn-learn" onclick="goLearn()">📖 &nbsp;Learn Letters</button>
-    <button class="btn btn-quiz"  onclick="goQuiz()">🎮 &nbsp;Play Quiz!</button>
-    <button class="btn btn-words" onclick="goWords()">📝 &nbsp;Word Match!</button>
+    <button class="btn btn-diaspora" onclick="goOnboard()">🌍 &nbsp;Start Here — Diaspora Mode</button>
+    <button class="btn btn-phrases"  onclick="goPhrases()">💬 &nbsp;Everyday Phrases</button>
+    <button class="btn btn-typing"   onclick="goTyping()">✍️ &nbsp;Typing Challenge</button>
+    <button class="btn btn-learn"    onclick="goLearn()">📖 &nbsp;All 33 Letter Families</button>
+    <button class="btn btn-quiz"     onclick="goQuiz()">🎮 &nbsp;Letter Quiz</button>
+    <button class="btn btn-words"    onclick="goWords()">🏗️ &nbsp;Word Builder</button>
   </div>
 
-  <p class="home-tip">Flip cards • Earn ⭐ in quiz • Match real Ge'ez words!</p>
+  <p class="home-tip">New to Fidel? Tap <strong>Start Here</strong> first 👆</p>
 </div>
 
 <!-- ════════════ LEARN ════════════ -->
@@ -620,6 +941,172 @@
       <button class="btn btn-quiz"  onclick="goQuiz()">🎮 Try the Quiz</button>
       <button class="btn btn-back"  onclick="goHome()" style="width:auto;align-self:center">🏠 Home</button>
     </div>
+  </div>
+</div>
+
+<!-- ════════════ ONBOARDING ════════════ -->
+<div class="screen" id="onboard">
+  <div class="top-bar">
+    <button class="btn btn-back" onclick="goHome()">← Home</button>
+    <h2 class="screen-title" style="font-size:1.2rem">Welcome</h2>
+    <div style="width:80px"></div>
+  </div>
+
+  <span class="onboard-hero">🇪🇹🇪🇷</span>
+  <h1 class="onboard-title">You already know<br>the <em style="color:var(--orange)">sounds.</em></h1>
+  <p class="onboard-sub">Selam · Buna · Aba · Injera · Habesha<br>Now learn to <strong>read and write</strong> them. ✍️</p>
+
+  <p class="lang-note">I speak / grew up with:</p>
+  <div class="onboard-lang-flag" id="obLangPicker">
+    <button class="lang-pill active" onclick="setLang('am',this)">🇪🇹 Amharic</button>
+    <button class="lang-pill"        onclick="setLang('ti',this)">🇪🇷 Tigrinya</button>
+    <button class="lang-pill"        onclick="setLang('both',this)">Both / Mixed</button>
+  </div>
+
+  <div class="onboard-steps">
+    <div class="onboard-step">
+      <span class="step-icon">👁️</span>
+      <div class="step-body">
+        <h4>Step 1 — Diaspora Mode</h4>
+        <p>See Fidel letters in words you already know. Tap to reveal — "Buna" shows as ቡና.</p>
+      </div>
+    </div>
+    <div class="onboard-step">
+      <span class="step-icon">💬</span>
+      <div class="step-body">
+        <h4>Step 2 — Everyday Phrases</h4>
+        <p>Learn 40+ full sentences for family calls, restaurants, church, and community events.</p>
+      </div>
+    </div>
+    <div class="onboard-step">
+      <span class="step-icon">🔍</span>
+      <div class="step-body">
+        <h4>Step 3 — Learn the 33 Families</h4>
+        <p>Each Fidel letter is a consonant + vowel pair. Master the 7-form pattern and the whole script unlocks.</p>
+      </div>
+    </div>
+    <div class="onboard-step">
+      <span class="step-icon">✍️</span>
+      <div class="step-body">
+        <h4>Step 4 — Typing Challenge</h4>
+        <p>Type the phonetic sound for each letter you see. Builds instant recognition — the Fidel comes alive.</p>
+      </div>
+    </div>
+  </div>
+
+  <button class="btn btn-diaspora" style="max-width:320px" onclick="goDiaspora()">🌍 &nbsp;Let's Start — Diaspora Mode!</button>
+  <button class="btn btn-back" style="width:auto;margin-top:10px" onclick="goHome()">See all modes →</button>
+</div>
+
+<!-- ════════════ EVERYDAY PHRASES ════════════ -->
+<div class="screen" id="phrases">
+  <div class="top-bar">
+    <button class="btn btn-back" onclick="goHome()">← Home</button>
+    <h2 class="screen-title" style="font-size:1.3rem">💬 Phrases</h2>
+    <div style="width:80px"></div>
+  </div>
+
+  <p style="text-align:center;font-size:.8rem;font-weight:800;color:#B09070;margin-bottom:8px">
+    Real sentences for real diaspora life
+  </p>
+
+  <div class="ph-scene-tabs" id="phSceneTabs"></div>
+  <p class="ph-counter" id="phCounter">Phrase 1 of 8</p>
+
+  <div class="ph-card" id="phCard">
+    <div class="ph-scene-banner" id="phBanner" style="background:#006064">📞 CALLING RELATIVES</div>
+    <div class="ph-body">
+      <span class="ph-geez-big" id="phGeez">ሰላም ነህ?</span>
+      <p class="ph-phonetic"  id="phPhonetic">Selam neh?</p>
+      <p class="ph-english"   id="phEnglish">Are you okay? (to a man)</p>
+      <p class="ph-context"   id="phContext">💡 Use this when calling family in Ethiopia/Eritrea. Switch to "nesh?" for women, "nachu?" for a group.</p>
+    </div>
+  </div>
+
+  <div class="ph-nav">
+    <button class="ph-nav-btn ph-prev" onclick="phNav(-1)">← Prev</button>
+    <button class="ph-nav-btn ph-next" onclick="phNav(1)">Next →</button>
+  </div>
+</div>
+
+<!-- ════════════ TYPING CHALLENGE ════════════ -->
+<div class="screen" id="typing">
+  <div class="tc-topbar">
+    <button class="btn btn-back" onclick="goHome()">← Home</button>
+    <div class="tc-score-pill">⭐ <span id="tcScore">0</span></div>
+  </div>
+
+  <div class="tc-progress-wrap">
+    <div class="tc-progress-fill" id="tcProg" style="width:0%"></div>
+  </div>
+  <p class="q-label" id="tcLabel">Round 1 of 15</p>
+
+  <div class="tc-letter-card">
+    <p class="tc-prompt">Type the sound of this Ge'ez letter:</p>
+    <span class="tc-big" id="tcLetter">ሰ</span>
+    <p class="tc-family-hint" id="tcFamilyHint">S-family · 1st form</p>
+  </div>
+
+  <div class="tc-input-row">
+    <input class="tc-input" id="tcInput" type="text" maxlength="6"
+           placeholder="type sound..." autocomplete="off" autocorrect="off"
+           spellcheck="false" oninput="tcLiveCheck()"
+           onkeydown="if(event.key==='Enter')tcSubmit()">
+    <button class="tc-submit" onclick="tcSubmit()">✓ Check</button>
+  </div>
+
+  <p class="tc-feedback" id="tcFeedback"></p>
+  <button class="tc-skip" onclick="tcSkip()">Skip this one →</button>
+</div>
+
+<!-- ════════════ DIASPORA MODE ════════════ -->
+<div class="screen" id="diaspora">
+  <div class="top-bar">
+    <button class="btn btn-back" onclick="goHome()">← Home</button>
+    <h2 class="screen-title" style="font-size:1.3rem">🌍 Diaspora Mode</h2>
+    <div style="width:80px"></div>
+  </div>
+
+  <p style="text-align:center;font-size:.82rem;font-weight:800;color:#B09070;margin-bottom:10px">
+    You know the <em style="color:var(--orange)">sound</em> — now learn the <em style="color:var(--dark)">script</em>!
+  </p>
+
+  <!-- Category tabs -->
+  <div class="d-cats" id="dCats"></div>
+
+  <!-- Progress dots -->
+  <div class="d-dots" id="dDots"></div>
+  <p class="d-progress-label" id="dProgressLabel">Word 1 of 8</p>
+
+  <!-- The main flip card -->
+  <div class="d-phrase-card" id="dCard">
+    <div class="d-cover" id="dCover" onclick="revealDCard()">
+      <span class="cov-emoji">👁️</span>
+      <span class="cov-label">Tap to reveal the Fidel!</span>
+    </div>
+    <p class="d-card-tag" id="dCardTag">GREETING</p>
+    <span class="d-fidel" id="dFidel">ሰላም</span>
+    <p class="d-phonetic" id="dPhonetic">Selam</p>
+    <p class="d-english" id="dEnglish">Hello / Peace</p>
+    <p class="d-tap-hint">Tap syllables below to see each letter</p>
+  </div>
+
+  <!-- Syllable breakdown -->
+  <div class="d-breakdown">
+    <p class="d-breakdown-title">🔍 Letter breakdown — click each tile</p>
+    <div class="d-syllables" id="dSylls"></div>
+  </div>
+
+  <!-- Fun cultural fact -->
+  <div class="d-fact" id="dFact">
+    <span class="d-fact-icon">💡</span>
+    <span id="dFactText">Loading...</span>
+  </div>
+
+  <!-- Navigation -->
+  <div class="d-nav">
+    <button class="d-nav-btn d-prev" onclick="dNav(-1)">← Prev</button>
+    <button class="d-nav-btn d-next" onclick="dNav(1)">Next →</button>
   </div>
 </div>
 
@@ -1314,6 +1801,594 @@ function showWordResults() {
   document.getElementById('wbResSub').textContent=sub;
 
   showScreen('wbResults');
+}
+
+/* ══════════════════════════════════════════════════════════════
+   DIASPORA MODE DATA
+   Designed for English-speaking Ethiopians & Eritreans who
+   hear the language at home but cannot yet read the Fidel.
+   Approach: show the English sound first (the cover), then reveal
+   the Fidel script — "you know the sound, learn the symbol."
+   Categories: Greetings · Family · Food · Numbers · Religion · Names
+══════════════════════════════════════════════════════════════ */
+const DIASPORA_CATS = [
+  {
+    id:'greetings', label:'👋 Greetings', color:'#8B1A1A',
+    words:[
+      { fidel:'ሰላም',    phonetic:'Selam',      english:'Hello / Peace',
+        syls:[{g:'ሰ',s:'se'},{g:'ላ',s:'la'},{g:'ም',s:'m'}],
+        fact:'ሰላም (Selam) means "peace" — the same root as Arabic "Salaam" and Hebrew "Shalom". The Horn of Africa has used this greeting for over 2,000 years.' },
+      { fidel:'ሰላምታ',   phonetic:'Selamta',    english:'Greetings (formal)',
+        syls:[{g:'ሰ',s:'se'},{g:'ላ',s:'la'},{g:'ም',s:'m'},{g:'ታ',s:'ta'}],
+        fact:'Adding TA (ታ) to Selam makes it more formal. You would use Selamta for elders or people you respect.' },
+      { fidel:'እንደምን አለህ', phonetic:'Indemin aleh', english:'How are you? (to a man)',
+        syls:[{g:'እ',s:'e'},{g:'ን',s:'n'},{g:'ደ',s:'de'},{g:'ም',s:'m'},{g:'ን',s:'n'},{g:'አ',s:'a'},{g:'ለ',s:'le'},{g:'ህ',s:'h'}],
+        fact:'Literally means "How do you exist?" Amharic has different endings for male/female speakers — ህ for males, ሽ for females.' },
+      { fidel:'ጤና ይስጥልኝ', phonetic:"T'ena yist'ilin", english:'God give you health (hello)',
+        syls:[{g:'ጤ',s:'Te'},{g:'ና',s:'na'},{g:'ይ',s:'y'},{g:'ስ',s:'s'},{g:'ጥ',s:'T'},{g:'ልኝ',s:'lin'}],
+        fact:'This Amharic greeting literally asks God to grant health. It is used when meeting someone and shows deep respect for their wellbeing.' },
+      { fidel:'ደህና ሁን',  phonetic:'Dehna hun',  english:'Be well / Goodbye',
+        syls:[{g:'ደ',s:'de'},{g:'ህ',s:'h'},{g:'ና',s:'na'},{g:'ሁ',s:'hu'},{g:'ን',s:'n'}],
+        fact:'ደህና means "safe/healthy" — saying goodbye in Amharic literally means "be safe." A beautiful farewell rooted in care.' },
+      { fidel:'ሰላም ነዉ',  phonetic:'Selam newu',  english:'Peace be / All is fine (Tigrinya)',
+        syls:[{g:'ሰ',s:'se'},{g:'ላ',s:'la'},{g:'ም',s:'m'},{g:'ነ',s:'ne'},{g:'ዉ',s:'wu'}],
+        fact:'In Tigrinya (Eritrea & Tigray) this common phrase is used to say everything is okay or peaceful. Tigrinya shares the same Fidel script as Amharic.' },
+      { fidel:'ምሕረት',    phonetic:"Mihret",     english:'Grace / Mercy (a name & word)',
+        syls:[{g:'ም',s:'m'},{g:'ሕ',s:'H'},{g:'ረ',s:'re'},{g:'ት',s:'t'}],
+        fact:'ምሕረት means divine mercy or grace. It is both a spiritual concept and one of the most popular Ethiopian female names.' },
+      { fidel:'እናቴ',     phonetic:"Inate",      english:'My mother',
+        syls:[{g:'እ',s:'e'},{g:'ና',s:'na'},{g:'ቴ',s:'te'}],
+        fact:'The ቴ suffix means "my." So እናቴ = my mother, አባቴ = my father. This suffix pattern is one of the first things diaspora speakers naturally know without realising it.' },
+    ]
+  },
+  {
+    id:'family', label:'👨‍👩‍👧 Family', color:'#1B5E20',
+    words:[
+      { fidel:'አባ',      phonetic:'Aba',        english:'Father / Dad',
+        syls:[{g:'አ',s:'a'},{g:'ባ',s:'ba'}],
+        fact:'አባ (Aba) is used across Ethiopian and Eritrean cultures and is also the title for priests and church fathers. In the diaspora this is one of the first Fidel words children learn.' },
+      { fidel:'እናት',    phonetic:'Enat',       english:'Mother',
+        syls:[{g:'እ',s:'e'},{g:'ና',s:'na'},{g:'ት',s:'t'}],
+        fact:'እናት is the formal word for mother. In conversation, many say "Mama" or "Inat." The Ge\'ez root for mother carries the same consonants across Semitic languages.' },
+      { fidel:'ልጅ',     phonetic:'Lij',        english:'Child / Son',
+        syls:[{g:'ል',s:'l'},{g:'ጅ',s:'j'}],
+        fact:'ልጅ means child or baby. "Lijoch" (ልጆች) is the plural — children. Diaspora parents often call their kids "lij" as a term of endearment.' },
+      { fidel:'አያ',      phonetic:'Aya',        english:'Grandfather (Tigrinya)',
+        syls:[{g:'አ',s:'a'},{g:'ያ',s:'ya'}],
+        fact:'In Tigrinya, አያ is grandfather. Many diaspora kids grow up hearing "Aya said..." without ever seeing it written. Now you can!' },
+      { fidel:'ሐፍቲ',    phonetic:'Hafti',      english:'Sister (Tigrinya)',
+        syls:[{g:'ሐ',s:'He'},{g:'ፍ',s:'f'},{g:'ቲ',s:'ti'}],
+        fact:'ሐፍቲ is sister in Tigrinya. The Eritrean diaspora uses this word constantly. Note the ሐ (He) — a distinctly Ge\'ez consonant not found in English.' },
+      { fidel:'ወንድም',   phonetic:'Wendim',     english:'Brother',
+        syls:[{g:'ወ',s:'we'},{g:'ን',s:'n'},{g:'ድ',s:'d'},{g:'ም',s:'m'}],
+        fact:'ወንድም means brother. In Ethiopian culture, "Wendim" is also used for close male friends as a sign of brotherhood, not just biological siblings.' },
+      { fidel:'ቤተሰብ',  phonetic:'Beteseb',    english:'Family (extended)',
+        syls:[{g:'ቤ',s:'bie'},{g:'ተ',s:'te'},{g:'ሰ',s:'se'},{g:'ብ',s:'b'}],
+        fact:'ቤተሰብ literally means "household people." Ethiopian and Eritrean cultures have a deep tradition of extended family — cousins are called brothers and sisters.' },
+      { fidel:'ሚስት',    phonetic:'Mist',       english:'Wife',
+        syls:[{g:'ሚ',s:'mi'},{g:'ስ',s:'s'},{g:'ት',s:'t'}],
+        fact:'ሚስት (mist) sounds like the English word "mist" but means wife! This is a great example of how Ge\'ez phonetics can map to sounds you already know in English.' },
+    ]
+  },
+  {
+    id:'food', label:'🍽️ Food', color:'#7F4000',
+    words:[
+      { fidel:'እንጀራ',  phonetic:'Injera',     english:'Injera (sourdough flatbread)',
+        syls:[{g:'እ',s:'e'},{g:'ን',s:'n'},{g:'ጀ',s:'je'},{g:'ራ',s:'ra'}],
+        fact:'እንጀራ is THE staple food of Ethiopia and Eritrea. Made from teff grain, it is both the plate and the utensil — you tear pieces to scoop stew. Over 500 million people eat it weekly.' },
+      { fidel:'ጨጨብሳ',  phonetic:"Chechebsa",  english:'Shredded flatbread with spiced butter',
+        syls:[{g:'ጨ',s:'Ce'},{g:'ጨ',s:'Ce'},{g:'ብ',s:'b'},{g:'ሳ',s:'sa'}],
+        fact:'A popular Ethiopian breakfast from the ጨ (Ce) family — this is an Amharic Fidel letter that children learn late. Seeing it in a favourite food makes it memorable.' },
+      { fidel:'ጥብስ',    phonetic:"T'ibs",     english:'Sautéed meat (tibs)',
+        syls:[{g:'ጥ',s:'T'},{g:'ብ',s:'b'},{g:'ስ',s:'s'}],
+        fact:'ጥብስ uses the ጠ family (capital-T, the emphatic T sound). This is one of those sounds diaspora speakers say naturally — "T\'ibs!" — but struggle to write.' },
+      { fidel:'ሽሮ',     phonetic:'Shiro',     english:'Chickpea stew',
+        syls:[{g:'ሽ',s:'x'},{g:'ሮ',s:'ro'}],
+        fact:'ሽሮ starts with the Amharic letter ሸ (xe, the "sh" sound). One of the most beloved daily dishes — and an easy word to practice the ሸ family!' },
+      { fidel:'ዳቦ',     phonetic:'Dabo',      english:'Bread',
+        syls:[{g:'ዳ',s:'da'},{g:'ቦ',s:'bo'}],
+        fact:'ዳቦ means bread. On Ethiopian Orthodox holidays (ሰንበት), a special ዳቦ is baked. The word sounds almost like "dough" — a helpful English memory hook!' },
+      { fidel:'ቡና',     phonetic:'Buna',      english:'Coffee ☕',
+        syls:[{g:'ቡ',s:'bu'},{g:'ና',s:'na'}],
+        fact:'Ethiopia is the birthplace of coffee — and the word "buna" (ቡና) may even be the origin of the word "coffee" itself. The Ethiopian coffee ceremony (ቡና ጊዜ) is a sacred cultural tradition.' },
+      { fidel:'ጠላ',     phonetic:"T\'ella",   english:'Traditional barley beer',
+        syls:[{g:'ጠ',s:'Te'},{g:'ላ',s:'la'}],
+        fact:'ጠላ is a traditional homemade fermented drink. It uses the emphatic ጠ (Te) letter. Many Ethiopian festivals include ጠላ prepared by women for the community.' },
+      { fidel:'ቅቤ',     phonetic:"Qibe",      english:'Spiced clarified butter',
+        syls:[{g:'ቅ',s:'q'},{g:'ቤ',s:'bie'}],
+        fact:'ቅቤ is similar to Indian ghee — clarified butter spiced with herbs. It is poured over injera, added to coffee, and used in almost every traditional recipe.' },
+    ]
+  },
+  {
+    id:'numbers', label:'🔢 Numbers', color:'#01579B',
+    words:[
+      { fidel:'አንድ',    phonetic:'And',        english:'One',
+        syls:[{g:'አ',s:'a'},{g:'ን',s:'n'},{g:'ድ',s:'d'}],
+        fact:'"And" (አንድ) sounds just like the English word "and." This is the most important number — 1 — and a great memory anchor for the አ vowel-carrier family.' },
+      { fidel:'ሁለት',   phonetic:'Hulet',      english:'Two',
+        syls:[{g:'ሁ',s:'hu'},{g:'ለ',s:'le'},{g:'ት',s:'t'}],
+        fact:'ሁለት (Hulet) uses ሁ from the H-family and ለ from the L-family. Two of the most common letters in everyday Amharic/Tigrinya speech.' },
+      { fidel:'ሦስት',   phonetic:'Sost',       english:'Three',
+        syls:[{g:'ሦ',s:'sso'},{g:'ስ',s:'s'},{g:'ት',s:'t'}],
+        fact:'Three (ሦስት) starts with the rare ሠ family letter ሦ (sso). It is one of the few everyday words where this classical Ge\'ez letter appears.' },
+      { fidel:'አራት',   phonetic:'Arat',       english:'Four',
+        syls:[{g:'አ',s:'a'},{g:'ራ',s:'ra'},{g:'ት',s:'t'}],
+        fact:'"Arat" — four. Notice the pattern: Amharic numbers often end in ት (t). And, Ra, Arat, Hamist... once you spot the pattern, counting feels natural.' },
+      { fidel:'አምስት',  phonetic:'Amist',      english:'Five',
+        syls:[{g:'አ',s:'a'},{g:'ም',s:'m'},{g:'ስ',s:'s'},{g:'ት',s:'t'}],
+        fact:'Five — አምስት. The ም (m) is the bare form of the M-family. Bare forms (6th order) appear everywhere in Amharic, especially at the end of words.' },
+      { fidel:'ስድስት',  phonetic:'Sidist',     english:'Six',
+        syls:[{g:'ስ',s:'s'},{g:'ድ',s:'d'},{g:'ስ',s:'s'},{g:'ት',s:'t'}],
+        fact:'Six in Amharic — ስድስት. The same letter ስ appears twice. This is great practice for recognizing how the same Fidel character looks in different word positions.' },
+      { fidel:'ሰባት',   phonetic:'Sebat',      english:'Seven',
+        syls:[{g:'ሰ',s:'se'},{g:'ባ',s:'ba'},{g:'ት',s:'t'}],
+        fact:'ሰባት — seven. It starts with ሰ (se) just like ሰላም (Selam/hello). Connecting new words to familiar ones is the fastest way to learn the Fidel.' },
+      { fidel:'አስር',    phonetic:'Asir',       english:'Ten',
+        syls:[{g:'አ',s:'a'},{g:'ስ',s:'s'},{g:'ር',s:'r'}],
+        fact:'አስር — ten. The bare ር at the end is the R-family in its 6th order form. Once you recognise ር you\'ll see it constantly — it appears in hundreds of Amharic and Tigrinya words.' },
+    ]
+  },
+  {
+    id:'religion', label:'✝️ Faith', color:'#4A148C',
+    words:[
+      { fidel:'እግዚአብሔር', phonetic:'Egziabher',  english:'God (Lord of Heaven)',
+        syls:[{g:'እ',s:'e'},{g:'ግ',s:'g'},{g:'ዚ',s:'zi'},{g:'አ',s:'a'},{g:'ብ',s:'b'},{g:'ሔ',s:'Hie'}],
+        fact:'እግዚአብሔር means "Lord of the Universe." This ancient Ge\'ez name for God is still used today in both Orthodox Christianity and Protestantism across Ethiopia and Eritrea.' },
+      { fidel:'ቤተ ክርስቲያን', phonetic:'Bete Kristiyan', english:'Church (House of Christians)',
+        syls:[{g:'ቤ',s:'bie'},{g:'ተ',s:'te'},{g:'ክ',s:'k'},{g:'ር',s:'r'},{g:'ስ',s:'s'},{g:'ቲ',s:'ti'},{g:'ያ',s:'ya'},{g:'ን',s:'n'}],
+        fact:'ቤተ means "house of" — so ቤተ ክርስቲያን is "house of Christians." The same prefix appears in ቤተ ሙከራ (laboratory, house of experiments) and ቤተ ልሔም (Bethlehem).' },
+      { fidel:'ሐዲስ ኪዳን', phonetic:'Hadis Kidan',  english:'New Testament',
+        syls:[{g:'ሐ',s:'He'},{g:'ዲ',s:'di'},{g:'ስ',s:'s'},{g:'ኪ',s:'ki'},{g:'ዳ',s:'da'},{g:'ን',s:'n'}],
+        fact:'ሐዲስ means "new" and ኪዳን means "covenant." The Ge\'ez Bible (used in the Ethiopian Orthodox Church) is one of the oldest complete Christian scriptures in the world.' },
+      { fidel:'መስቀል',    phonetic:'Meskel',     english:'Cross / Festival of the Cross',
+        syls:[{g:'መ',s:'me'},{g:'ስ',s:'s'},{g:'ቀ',s:'qe'},{g:'ል',s:'l'}],
+        fact:'መስቀል is both the word for cross and Ethiopia\'s most celebrated religious festival (September). The Meskel festival has been practised for 1,600 years and is a UNESCO cultural heritage event.' },
+      { fidel:'ጸሎት',    phonetic:"Ts'elot",   english:'Prayer',
+        syls:[{g:'ጸ',s:'Se'},{g:'ሎ',s:'lo'},{g:'ት',s:'t'}],
+        fact:'ጸሎት uses the emphatic ጸ (Se) letter — a distinctly Ge\'ez sound. Prayer is central to daily Ethiopian Orthodox life, with 7 canonical prayer times historically observed.' },
+      { fidel:'ጾም',      phonetic:"Ts'om",    english:'Fasting',
+        syls:[{g:'ጾ',s:'So'},{g:'ም',s:'m'}],
+        fact:'ጾም means fasting. The Ethiopian Orthodox Church has one of the world\'s most rigorous fasting calendars — over 250 fasting days per year — making this a word every diaspora Ethiopian knows.' },
+      { fidel:'ቅዱስ',    phonetic:'Qidus',     english:'Holy / Saint',
+        syls:[{g:'ቅ',s:'q'},{g:'ዱ',s:'du'},{g:'ስ',s:'s'}],
+        fact:'ቅዱስ means holy or saint. You will hear "Qidus Yohannes" (Saint John), "Qidus Georgis" (Saint George), etc. It\'s the prefix for every saint\'s name.' },
+      { fidel:'ሰንበት',   phonetic:'Senbet',    english:'Sabbath / Sunday',
+        syls:[{g:'ሰ',s:'se'},{g:'ን',s:'n'},{g:'በ',s:'be'},{g:'ት',s:'t'}],
+        fact:'ሰንበት is Sabbath — from the same Hebrew/Semitic root as "Shabbat." Sunday church attendance is a cornerstone of diaspora Ethiopian and Eritrean community life.' },
+    ]
+  },
+  {
+    id:'names', label:'🏷️ Names', color:'#006064',
+    words:[
+      { fidel:'ሰሎሞን',   phonetic:'Selomon',   english:'Solomon (King of wisdom)',
+        syls:[{g:'ሰ',s:'se'},{g:'ሎ',s:'lo'},{g:'ሞ',s:'mo'},{g:'ን',s:'n'}],
+        fact:'ሰሎሞን (Solomon) is one of the most common Ethiopian male names — linking the nation to the biblical king. The Ethiopian Royal Family traced its lineage to Solomon and the Queen of Sheba.' },
+      { fidel:'ማርያም',   phonetic:'Maryam',    english:'Mary (Virgin Mary)',
+        syls:[{g:'ማ',s:'ma'},{g:'ር',s:'r'},{g:'ያ',s:'ya'},{g:'ም',s:'m'}],
+        fact:'ማርያም (Maryam) is the most common Ethiopian female name. The Ethiopian Orthodox Church has 33 feast days dedicated to Mary — more than any other church in the world.' },
+      { fidel:'ዮሐንስ',   phonetic:'Yohannes',  english:'John',
+        syls:[{g:'ዮ',s:'yo'},{g:'ሐ',s:'He'},{g:'ን',s:'n'},{g:'ስ',s:'s'}],
+        fact:'ዮሐንስ is the Ge\'ez form of "John." Emperor Yohannes IV used this name — the same root as João, Juan, Jean, Ivan. All one global family of names!' },
+      { fidel:'ሀብቶም',   phonetic:'Habtom',    english:'One who is blessed with wealth',
+        syls:[{g:'ሀ',s:'he'},{g:'ብ',s:'b'},{g:'ቶ',s:'to'},{g:'ም',s:'m'}],
+        fact:'A popular Tigrinya male name. ሀብት (Habt) means wealth/blessing. Eritrean names often carry deep literal meanings describing the child\'s gift or destiny.' },
+      { fidel:'ፍሬዊኒ',   phonetic:'Freweyni',  english:'Fruit of my eye / Precious',
+        syls:[{g:'ፍ',s:'f'},{g:'ሬ',s:'rie'},{g:'ዊ',s:'wi'},{g:'ኒ',s:'ni'}],
+        fact:'A beautiful Tigrinya female name meaning "fruit of my eye" — precious like fruit. Eritrean names are often entire poetic phrases compressed into one word.' },
+      { fidel:'ብርሃን',   phonetic:'Birhan',    english:'Light / Brightness',
+        syls:[{g:'ብ',s:'b'},{g:'ር',s:'r'},{g:'ሃ',s:'ha'},{g:'ን',s:'n'}],
+        fact:'ብርሃን means light — used as both a name and a descriptor of divine radiance. "Birhan" is popular across both Ethiopia and Eritrea, for boys and girls.' },
+      { fidel:'ትዕግስት',  phonetic:"Ti'egist",  english:'Patience / Endurance',
+        syls:[{g:'ት',s:'t'},{g:'ዕ',s:'ee'},{g:'ግ',s:'g'},{g:'ስ',s:'s'},{g:'ት',s:'t'}],
+        fact:'ትዕግስት is a powerful female name meaning patience and endurance. The ዕ letter (from the ዐይን family) is one of the trickiest Fidel letters — it has no English sound equivalent.' },
+      { fidel:'ጌታሁን',   phonetic:'Getahun',   english:'God is my master (this year)',
+        syls:[{g:'ጌ',s:'gie'},{g:'ታ',s:'ta'},{g:'ሁ',s:'hu'},{g:'ን',s:'n'}],
+        fact:'ጌታሁን is a deeply religious Ethiopian name: "God is my lord this year." Many Ethiopian names are actually full sentences or prayers — a beautiful tradition of naming as worship.' },
+    ]
+  },
+];
+
+/* ── Diaspora state ── */
+let dCatIdx = 0, dWordIdx = 0, dSeen = {};
+
+function goDiaspora() {
+  sndClick();
+  showScreen('diaspora');
+  renderDCats();
+  renderDWord();
+}
+
+function renderDCats() {
+  const el = document.getElementById('dCats');
+  el.innerHTML = '';
+  DIASPORA_CATS.forEach((cat, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'd-cat' + (i===dCatIdx?' active':'');
+    btn.textContent = cat.label;
+    btn.onclick = () => { dCatIdx=i; dWordIdx=0; sndClick(); renderDCats(); renderDWord(); };
+    el.appendChild(btn);
+  });
+}
+
+function renderDWord() {
+  const cat  = DIASPORA_CATS[dCatIdx];
+  const word = cat.words[dWordIdx];
+  const key  = dCatIdx+'-'+dWordIdx;
+
+  /* mark seen */
+  dSeen[key] = true;
+
+  /* progress dots */
+  const dots = document.getElementById('dDots');
+  dots.innerHTML = '';
+  cat.words.forEach((_,i) => {
+    const d = document.createElement('div');
+    const k = dCatIdx+'-'+i;
+    d.className = 'd-dot' + (i===dWordIdx?' curr':(dSeen[k]?' seen':''));
+    dots.appendChild(d);
+  });
+  document.getElementById('dProgressLabel').textContent =
+    `Word ${dWordIdx+1} of ${cat.words.length}`;
+
+  /* reset cover */
+  const cover = document.getElementById('dCover');
+  cover.className = 'd-cover';
+
+  /* fill card */
+  document.getElementById('dCardTag').textContent = cat.label.replace(/^./,'').trim().toUpperCase();
+  const fidelEl = document.getElementById('dFidel');
+  fidelEl.style.animation='none';
+  requestAnimationFrame(()=>{ fidelEl.style.animation='pop-in .35s cubic-bezier(.175,.885,.32,1.275)'; fidelEl.textContent=word.fidel; });
+  document.getElementById('dPhonetic').textContent = word.phonetic;
+  document.getElementById('dEnglish').textContent  = word.english;
+
+  /* syllable breakdown */
+  const sylls = document.getElementById('dSylls');
+  sylls.innerHTML = '';
+  word.syls.forEach(syl => {
+    const chip = document.createElement('div');
+    chip.className = 'd-syl-chip';
+    chip.innerHTML = `<span class="syl-geez">${syl.g}</span><span class="syl-sound">${syl.s}</span>`;
+    chip.onclick = () => { sndClick(); chip.style.transform='scale(1.18)'; setTimeout(()=>chip.style.transform='',200); };
+    sylls.appendChild(chip);
+  });
+
+  /* fun fact */
+  document.getElementById('dFactText').textContent = word.fact;
+}
+
+function revealDCard() {
+  document.getElementById('dCover').classList.add('hidden');
+  sndClick();
+}
+
+function dNav(dir) {
+  const cat = DIASPORA_CATS[dCatIdx];
+  dWordIdx = (dWordIdx + dir + cat.words.length) % cat.words.length;
+  sndClick();
+  renderDWord();
+}
+
+/* ══════════════════════════════════════════════════════════════
+   ONBOARDING
+══════════════════════════════════════════════════════════════ */
+let userLang = 'am';
+function goOnboard() { sndClick(); showScreen('onboard'); }
+function setLang(lang, btn) {
+  userLang = lang;
+  document.querySelectorAll('.lang-pill').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  sndClick();
+}
+
+/* ══════════════════════════════════════════════════════════════
+   EVERYDAY PHRASES — 6 real-life scenes × 8 phrases
+   Both Amharic & Tigrinya covered. Context tips throughout.
+══════════════════════════════════════════════════════════════ */
+const PHRASE_SCENES = [
+  {
+    id:'calling', label:'📞 Calling Family', color:'#006064',
+    phrases:[
+      { geez:'ሰላም ነህ?',          phonetic:'Selam neh?',           english:'Are you okay? (to a man)',
+        context:'Switch to "nesh?" for women, "nachu?" for a group. The most common opening to any call home.' },
+      { geez:'ደህና ነሽ?',          phonetic:'Dehna nesh?',          english:'Are you well? (to a woman)',
+        context:'ደህና means healthy/safe. This is slightly more formal than Selam neh and shows you care about their wellbeing.' },
+      { geez:'ቤተሰቡ ደህና ናቸው?',    phonetic:"Betesbu dehna nachu?", english:'Is the family well?',
+        context:'Asking about the whole family shows respect. In Ethiopian culture you always ask about everyone, not just the person you called.' },
+      { geez:'ምን ዜና አለ?',        phonetic:"Min zena ale?",        english:"What's the news? / How are things?",
+        context:'ዜና means news — this phrase asks "what news do you have?" A warm, conversational opener used between close friends and siblings.' },
+      { geez:'ረጅም ጊዜ ሆነ!',       phonetic:"Rejim gize hone!",    english:"It's been a long time!",
+        context:'ረጅም = long, ጊዜ = time. Use this when reconnecting after months apart — every diaspora family knows this feeling.' },
+      { geez:'እናቴን ሰላምታ በሉ',    phonetic:"Inate-n selamta belu", english:'Send my greetings to my mother',
+        context:'Ending a call this way is deeply respectful. It shows you remember everyone. "Belu" = "tell them" (plural command).' },
+      { geez:'ቶሎ ቶሎ ደውያለሁ',    phonetic:"Tolo tolo dewiyalehu",english:"I'll call back soon",
+        context:'ቶሎ ቶሎ means "very soon / quickly." This is a common diaspora phone goodbye — promising you won\'t go too long before the next call.' },
+      { geez:'አምላክ ይስጥልኝ',      phonetic:"Amlak yist'ilin",    english:'May God give/bless you (goodbye)',
+        context:'A deeply religious farewell. Instead of just "bye," Ethiopians and Eritreans say "may God give to you" — this phrase closes nearly every phone call.' },
+    ]
+  },
+  {
+    id:'restaurant', label:'🍽️ Restaurant', color:'#7F4000',
+    phrases:[
+      { geez:'ምን አለ?',           phonetic:"Min ale?",            english:"What's available? / What do you have?",
+        context:'The standard way to ask what food is on the menu. At Ethiopian restaurants the answer usually starts with "injera አለ" (there is injera).' },
+      { geez:'እንጀራ ይምጣ',        phonetic:"Injera yimta",       english:'Bring injera please',
+        context:'ይምጣ = let it come / bring. You can replace እንጀራ with any food: ሽሮ ይምጣ (bring shiro), ጥብስ ይምጣ (bring tibs).' },
+      { geez:'ምን ዓይነት ጥብስ ነው?', phonetic:"Min aynet T'ibs newu?", english:'What kind of tibs is it?',
+        context:'ምን ዓይነት = what type/kind. Very useful when ordering. You can use this pattern for anything: ምን ዓይነት ወጥ ነው? (What kind of stew?)' },
+      { geez:'ቅቤ ያለው ነው?',      phonetic:"Qibe yalewu newu?",  english:'Does it have butter (qibe)?',
+        context:'ያለው = that has/with. You can ask about any ingredient this way: ቅቤ ያለው = with butter, ስጋ ያለው = with meat.' },
+      { geez:'ጾም ምግብ አለ?',      phonetic:"Ts'om migib ale?",  english:'Is there fasting food?',
+        context:'ጾም = fasting. Ethiopian Orthodox Christians fast 200+ days a year, so every restaurant offers vegan "fasting food" (ጾም ምግብ). Very common request!' },
+      { geez:'ውሃ ይምጣ',          phonetic:"Wiha yimta",        english:'Bring water please',
+        context:'ውሃ = water. One of the most useful words — ቡና ይምጣ (bring coffee), ጠጅ ይምጣ (bring tej/honey wine), ጠላ ይምጣ (bring tella/barley beer).' },
+      { geez:'ምን ያህል ነው?',       phonetic:"Min yahil newu?",   english:'How much does it cost?',
+        context:'ምን ያህል = how much/how many. The universal shopping & ordering phrase. Works everywhere — restaurant, market, taxi.' },
+      { geez:'ምስጋና ይሁን',        phonetic:"Misgana yihun",    english:'Thank you / May there be thanks',
+        context:'This elegant phrase literally means "may there be gratitude." More formal than the common "ameseginalehu." Often used when receiving food or a gift.' },
+    ]
+  },
+  {
+    id:'church', label:'✝️ Church & Faith', color:'#4A148C',
+    phrases:[
+      { geez:'እግዚአብሔር ይባርክህ', phonetic:"Egziabher yibarkh",   english:'May God bless you (to a man)',
+        context:'The most common blessing in Ethiopia and Eritrea. Switch to "yibarkish" for a woman. Said after church, after receiving help, after a meal.' },
+      { geez:'አሜን',              phonetic:"Amen",                english:'Amen',
+        context:'The same word across Ge\'ez, Hebrew, Arabic, Greek, and English — a 3,000-year-old word of agreement and affirmation. Written አሜን in Fidel.' },
+      { geez:'ቅዱስ ጊዮርጊስ',      phonetic:"Qidus Giyorgis",     english:'Saint George',
+        context:'Ethiopia and Eritrea\'s most beloved saint. Over 50,000 Orthodox churches are dedicated to him. His feast day (ሚካኤል and ጊዮርጊስ) is celebrated monthly.' },
+      { geez:'ዛሬ ጾም ነው',        phonetic:"Zare ts'om newu",    english:"Today is a fasting day",
+        context:'ዛሬ = today. With 200+ fasting days on the Orthodox calendar, this sentence comes up constantly. A key phrase for every diaspora household.' },
+      { geez:'ቤተ ክርስቲያን እሄዳለሁ', phonetic:"Bete Kristiyan ehedalehu", english:"I'm going to church",
+        context:'ቤተ = house of. እሄዳለሁ = I am going. The same ቤተ prefix appears in Bethlehem (ቤተ ልሔም = house of bread) and laboratory (ቤተ ሙከራ).' },
+      { geez:'ምስጋና ለእግዚአብሔር',  phonetic:"Misgana le-Egziabher", english:'Thanks be to God',
+        context:'ለ = for/to. ምስጋና = thanks/praise. Said as a reflex in good and bad times alike — the Ethiopian/Eritrean equivalent of "Alhamdulillah" or "Thank God."' },
+      { geez:'ጸሎት ለናንተ ነው',     phonetic:"Ts'elot le-nante newu", english:'My prayers are with you',
+        context:'Sending someone off to a difficult situation — surgery, travel, exams. ናንተ = you (plural/formal). A phrase of deep emotional support.' },
+      { geez:'ሰንበት መልካም',       phonetic:"Senbet melkam",      english:'Happy Sabbath / Good Sunday',
+        context:'Said on Sunday mornings. መልካም = good/blessed. You can use this pattern for any occasion: ዕለት መልካም (happy feast day), ጾም መልካም (blessed fast).' },
+    ]
+  },
+  {
+    id:'community', label:'🎉 Community Events', color:'#8B1A1A',
+    phrases:[
+      { geez:'መልካም አዲስ ዓመት',    phonetic:"Melkam Addis Amet",  english:'Happy New Year (Ethiopian)',
+        context:'Ethiopian New Year (ዕንቁጣጣሽ / Enkutatash) falls on September 11/12. This phrase fills every diaspora community event in September.' },
+      { geez:'ደስ ይበልህ',          phonetic:"Des yibelh",         english:'Congratulations! / Be glad (to a man)',
+        context:'ደስ = joy/happiness. Switch to "yibelish" for a woman. Used at weddings, graduations, births — anywhere joy is celebrated.' },
+      { geez:'ለቤተሰብህ ሰላምታ',     phonetic:"Le-betesebh selamta", english:'Greetings to your family',
+        context:'The polite way to close any community encounter. Acknowledges that behind every person is a whole family — a deeply Ethiopian/Eritrean value.' },
+      { geez:'ይህ ፕሮግራሙ ጥሩ ነው',  phonetic:"Yih programu T'iru newu", english:'This program/event is good',
+        context:'ጥሩ = good/nice. ፕሮግራሙ = the program. Perfect for community events, church programs, and cultural shows. ጥሩ ነው is the all-purpose compliment.' },
+      { geez:'ዳቦ ቁረጥ',           phonetic:"Dabo quret",         english:'Cut the bread (at a celebration)',
+        context:'At Ethiopian weddings and celebrations, cutting the ዳቦ (special bread) is a ritual moment. This command phrase is part of the ceremony.' },
+      { geez:'እንደገና እንገናኛለን',    phonetic:"Indegena ingenaignalen", english:"We'll meet again",
+        context:'A warm farewell at community events. እንደገና = again. ንገናኛ = we meet. A hopeful phrase that keeps diaspora communities connected.' },
+      { geez:'ሃበሻ ነን',            phonetic:"Habesha nen",       english:"We are Habesha",
+        context:'ሃበሻ (Habesha) is the shared identity word for Ethiopians and Eritreans. ነን = we are. Saying this at a gathering creates an immediate feeling of belonging.' },
+      { geez:'ቋንቋ ስተው ነኝ',        phonetic:"Kwankwa sitewo neñ", english:"I've lost my language",
+        context:'An honest diaspora phrase. ቋንቋ = language. ስተው = lost it. Many diaspora youth say this — and using this app is the first step to getting it back.' },
+    ]
+  },
+  {
+    id:'market', label:'🛒 Shopping', color:'#33691E',
+    phrases:[
+      { geez:'ስንት ነው?',           phonetic:"Sint newu?",        english:'How much is it?',
+        context:'The most essential shopping phrase. ስንት = how much (number). ነው = is it. Works in every market, store, and taxi in Ethiopia and Eritrea.' },
+      { geez:'ዋጋ ቀንስ',            phonetic:"Waga qens",        english:'Reduce the price / Give a discount',
+        context:'ዋጋ = price. ቀንስ = reduce/lower. At the Merkato in Addis Ababa or any open market, bargaining is expected — this phrase is your entry to the negotiation.' },
+      { geez:'ይህ ምን ነው?',         phonetic:"Yih min newu?",    english:'What is this?',
+        context:'ይህ = this. ምን = what. The foundation of all shopping curiosity. You can point at anything and ask this.' },
+      { geez:'ሌላ ቀለም አለ?',       phonetic:"Lela qelem ale?",  english:'Is there another color?',
+        context:'ሌላ = other/another. ቀለም = color. Essential for clothing shopping. Swap in any noun: ሌላ ልኬት አለ? (another size?), ሌላ ዓይነት አለ? (another type?).' },
+      { geez:'ሸቀጣ ሸቀጥ ቤት',       phonetic:"Sheqeta sheqet bet", english:'Grocery / General store',
+        context:'The tongue-twisting Amharic name for a corner store or supermarket. ቤት = house/place. A useful word for giving directions or asking where to shop.' },
+      { geez:'ይቅርታ ዋጋው ምን ያህል ነው?', phonetic:"Yiqirta wagawu min yahil newu?", english:'Excuse me, how much does it cost?',
+        context:'ይቅርታ = excuse me / I\'m sorry. This is the polite way to ask for a price. Using ይቅርታ first shows respect and good manners.' },
+      { geez:'ለሁለት ምን ያህል?',     phonetic:"Le-hulet min yahil?", english:'How much for two?',
+        context:'ለ = for. ሁለት = two. A bargaining phrase — buying two often gets a discount. Swap in any number: ለሦስት (for three), ለብዙ (for many).' },
+      { geez:'አሁን ወደ ቤቴ እሄዳለሁ',  phonetic:"Ahun wede bete ehedalehu", english:"I'm going home now",
+        context:'አሁን = now. ወደ = towards. ቤቴ = my home (ቤት + ኤ = my). እሄዳለሁ = I am going. A useful "wrapping up" sentence for any situation.' },
+    ]
+  },
+  {
+    id:'kids', label:'👶 For the Kids', color:'#01579B',
+    phrases:[
+      { geez:'ፈጠን ፈጠን',           phonetic:"Feten feten",       english:'Hurry up! Quick quick!',
+        context:'Every diaspora kid knows this sound from their parents 😄. Repeated words intensify meaning in Amharic — ቶሎ ቶሎ (very quick), ደስ ደስ (very joyful).' },
+      { geez:'ምግብ ብላ',            phonetic:"Migib bila",        english:'Eat your food (to a girl)',
+        context:'ምግብ = food. ብላ = eat! (female command). For a boy: ብላ → ብላ; for a boy formally: ብሉ. The most common parent phrase at the dinner table.' },
+      { geez:'ተኛ ተኛ',             phonetic:"Teña teña",         english:'Sleep sleep! / Go to sleep!',
+        context:'Said to young children at bedtime. In Amharic, repeating a verb creates a gentle imperative. The rhythm itself is soothing.' },
+      { geez:'ትምህርት ቤት ሂድ',       phonetic:"Timhirt bet hid",  english:'Go to school',
+        context:'ትምህርት ቤት = school (literally "house of learning"). ሂድ = go! Education is sacred in Ethiopian/Eritrean culture — this sentence echoes through every diaspora morning.' },
+      { geez:'ቋንቋ ማወቅ ጥሩ ነው',   phonetic:"Kwankwa mawaq T'iru newu", english:'Knowing your language is good',
+        context:'ቋንቋ = language. ማወቅ = knowing. A phrase to motivate diaspora children. Understanding the script connects them to 2,000 years of written heritage.' },
+      { geez:'አባ / እናት ወደዳቸዋለሁ', phonetic:"Aba / Enat wedeachewalehu", english:'I love my dad / mum',
+        context:'ወዳቸዋለሁ = I love them. The indirect pronoun makes it formal. Diaspora children learning to say this in Fidel brings tears of joy to grandparents.' },
+      { geez:'ስምህ ማን ነው?',        phonetic:"Simh man newu?",   english:"What is your name?",
+        context:'ስም = name. ህ = your (male). ነው = is. Children learn this phrase first. At community events, this is how diaspora kids begin to connect with each other.' },
+      { geez:'ደስ ይለኛል',           phonetic:"Des yileñal",      english:"I'm happy / I like it!",
+        context:'ደስ = joy. ይለኛል = it says to me (it makes me feel). Amharic expresses happiness as something that "happens to you" — joy comes to you.' },
+    ]
+  },
+];
+
+let phSceneIdx = 0, phPhraseIdx = 0;
+
+function goPhrases() {
+  sndClick();
+  phSceneIdx=0; phPhraseIdx=0;
+  showScreen('phrases');
+  renderPhScenes();
+  renderPhPhrase();
+}
+
+function renderPhScenes() {
+  const el = document.getElementById('phSceneTabs');
+  el.innerHTML = '';
+  PHRASE_SCENES.forEach((sc,i) => {
+    const btn = document.createElement('button');
+    btn.className = 'ph-tab' + (i===phSceneIdx?' active':'');
+    btn.textContent = sc.label;
+    btn.onclick = () => { phSceneIdx=i; phPhraseIdx=0; sndClick(); renderPhScenes(); renderPhPhrase(); };
+    el.appendChild(btn);
+  });
+}
+
+function renderPhPhrase() {
+  const sc = PHRASE_SCENES[phSceneIdx];
+  const ph = sc.phrases[phPhraseIdx];
+
+  document.getElementById('phCounter').textContent =
+    `Phrase ${phPhraseIdx+1} of ${sc.phrases.length}`;
+
+  document.getElementById('phBanner').style.background = sc.color;
+  document.getElementById('phBanner').textContent = sc.label;
+
+  const geezEl = document.getElementById('phGeez');
+  geezEl.style.animation='none';
+  requestAnimationFrame(() => {
+    geezEl.style.animation='pop-in .3s cubic-bezier(.175,.885,.32,1.275)';
+    geezEl.textContent = ph.geez;
+  });
+  document.getElementById('phPhonetic').textContent = ph.phonetic;
+  document.getElementById('phEnglish').textContent  = ph.english;
+  document.getElementById('phContext').innerHTML    = '💡 ' + ph.context;
+}
+
+function phNav(dir) {
+  const sc = PHRASE_SCENES[phSceneIdx];
+  phPhraseIdx = (phPhraseIdx + dir + sc.phrases.length) % sc.phrases.length;
+  sndClick();
+  renderPhPhrase();
+}
+
+/* ══════════════════════════════════════════════════════════════
+   TYPING CHALLENGE
+   Show a Ge'ez letter → user types the phonetic romanization
+   Accepts partial matches, case-insensitive, strips spaces
+══════════════════════════════════════════════════════════════ */
+const TC_TOTAL = 15;
+let tcQs=[], tcIdx=0, tcWScore=0, tcAnswered=false;
+
+function goTyping() {
+  sndClick();
+  tcWScore=0; tcIdx=0; tcAnswered=false;
+  /* Build a pool: all 33 families × 7 forms, shuffle, take 15 */
+  const pool = [];
+  FAMILIES.forEach((fam, fi) => {
+    fam.syls.forEach((syl, vi) => {
+      pool.push({
+        geez: syl.g,
+        answer: syl.e.toLowerCase(),
+        familyName: fam.name,
+        formLabel: ['1st (e)','2nd (u)','3rd (i)','4th (a)','5th (ie)','6th (bare)','7th (o)'][vi],
+        familyC: fam.c
+      });
+    });
+  });
+  tcQs = shuffle(pool).slice(0, TC_TOTAL);
+  document.getElementById('tcScore').textContent = '0';
+  document.getElementById('tcFeedback').textContent = '';
+  showScreen('typing');
+  renderTCQ();
+}
+
+function renderTCQ() {
+  const q = tcQs[tcIdx];
+  tcAnswered = false;
+
+  document.getElementById('tcProg').style.width = (tcIdx/TC_TOTAL*100)+'%';
+  document.getElementById('tcLabel').textContent = `Round ${tcIdx+1} of ${TC_TOTAL}`;
+
+  const letterEl = document.getElementById('tcLetter');
+  letterEl.style.animation='none';
+  requestAnimationFrame(()=>{ letterEl.style.animation='pop-in .35s cubic-bezier(.175,.885,.32,1.275)'; letterEl.textContent=q.geez; });
+
+  document.getElementById('tcFamilyHint').textContent =
+    q.familyC + '-family · ' + q.formLabel;
+
+  const inp = document.getElementById('tcInput');
+  inp.value='';
+  inp.className='tc-input';
+  inp.disabled=false;
+  inp.focus();
+  document.getElementById('tcFeedback').textContent='';
+}
+
+function tcLiveCheck() {
+  if (tcAnswered) return;
+  const inp   = document.getElementById('tcInput');
+  const typed = inp.value.trim().toLowerCase();
+  const ans   = tcQs[tcIdx].answer.toLowerCase();
+  if (typed === ans) tcSubmit();
+}
+
+function tcSubmit() {
+  if (tcAnswered) return;
+  const inp   = document.getElementById('tcInput');
+  const typed = inp.value.trim().toLowerCase();
+  const q     = tcQs[tcIdx];
+  const ans   = q.answer.toLowerCase();
+  const fb    = document.getElementById('tcFeedback');
+
+  if (!typed) { inp.focus(); return; }
+
+  tcAnswered = true;
+  inp.disabled = true;
+
+  if (typed === ans) {
+    inp.className = 'tc-input correct';
+    tcWScore++;
+    document.getElementById('tcScore').textContent = tcWScore;
+    fb.textContent = '✅ Correct! ' + q.geez + ' = ' + q.answer;
+    fb.style.color = '#217A4B';
+    sndCorrect();
+    if (tcIdx===0 || tcWScore % 5 === 0) confetti(20);
+  } else {
+    inp.className = 'tc-input wrong';
+    fb.textContent = '❌ It\'s "' + q.answer + '" — ' + q.geez + ' = ' + q.answer;
+    fb.style.color = '#C0392B';
+    sndWrong();
+  }
+
+  setTimeout(() => {
+    tcIdx++;
+    if (tcIdx < TC_TOTAL) renderTCQ();
+    else showTCResults();
+  }, typed===ans ? 1200 : 1800);
+}
+
+function tcSkip() {
+  if (tcAnswered) return;
+  tcAnswered = true;
+  const q = tcQs[tcIdx];
+  const fb = document.getElementById('tcFeedback');
+  fb.textContent = '⏭️ Skipped — it was "' + q.answer + '"';
+  fb.style.color = '#A07050';
+  document.getElementById('tcInput').disabled = true;
+  setTimeout(() => {
+    tcIdx++;
+    if (tcIdx < TC_TOTAL) renderTCQ();
+    else showTCResults();
+  }, 1400);
+}
+
+function showTCResults() {
+  document.getElementById('tcProg').style.width='100%';
+  const pct = tcWScore/TC_TOTAL;
+  let trophy='🎉', stars='⭐', sub='Keep practising — your fingers will remember!';
+  if(pct>=.9){ trophy='🏆'; stars='⭐⭐⭐'; sub="You're a Fidel typing master!"; sndFanfare(); confetti(60); }
+  else if(pct>=.7){ trophy='🌟'; stars='⭐⭐'; sub='Great recall! Your memory is building.'; sndFanfare(); confetti(40); }
+  else if(pct>=.5){ trophy='👍'; stars='⭐'; sub='Solid start! The letters are taking shape.'; }
+
+  /* reuse quiz results screen */
+  document.getElementById('resTrophy').textContent = trophy;
+  document.getElementById('resStars').textContent  = stars;
+  document.getElementById('resScore').textContent  = `${tcWScore} / ${TC_TOTAL}`;
+  document.getElementById('resSub').textContent    = sub;
+  showScreen('results');
 }
 
 /* ── Init ── */
